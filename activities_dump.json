@@ -1,0 +1,709 @@
+[
+  {
+    "id": 1,
+    "name": "عالم الأصوات الناقصة",
+    "subtitle": "الوعي الصوتي والإغلاق السمعي",
+    "focus": "تمييز الحروف الناقصة في الكلمات المألوفة واستكمالها بالاستماع الدقيق",
+    "introNarration": "أهلاً بك في عالم الأصوات الناقصة! ساعد عمر في إعادة الأصوات المفقودة لتفتح البوابة السحرية الأولى.",
+    "celebrationNarration": "رائع جداً يا بطل! لقد استعدت جميع الأصوات الناقصة وفُتحت البوابة السحرية الأولى بنجاح!",
+    "bgImage": "./assets/aistudio/background_scen_2_3ead7c96.jpg",
+    "introVideo": "./assets/aistudio/scen_3_caf41cc6.mp4",
+    "activities": [
+      {
+        "id": "w1-act1",
+        "num": 1,
+        "type": "missing-sound",
+        "title": "ما الصوت الناقص في كلمة (أَسَد)؟",
+        "storyConnection": "تمثال الأسد الحارس فقد صوته الأول ليفتح الطريق لعمر!",
+        "instructionText": "استمع إلى الكلمة الناقصة، ثم اختر الحرف الأول الصحيح:",
+        "spokenAudioText": "ـسد .. ما هو الصوت الناقص في أول كلمة أَسَد؟",
+        "soundCue": "lion",
+        "targetWord": "أَسَد",
+        "missingCharIndex": 0,
+        "hint": "الأسد يبدأ بصوت: أَ.. أَسَد",
+        "wordImage": "./assets/aistudio/lion_3f87e048.png",
+        "options": [
+          {
+            "label": "أَ",
+            "image": "./assets/aistudio/alef_71875aa8.png",
+            "isCorrect": true
+          },
+          {
+            "label": "بَ",
+            "image": "./assets/aistudio/baaa_f6661365.png",
+            "isCorrect": false
+          },
+          {
+            "label": "نَ",
+            "image": "./assets/aistudio/none_17c7227a.png",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w1-act2",
+        "num": 2,
+        "type": "complete-word",
+        "title": "أكمل اسم الباب السحري",
+        "storyConnection": "الباب الخشبي السحري يحتاج لصوت البداية ليفتح مقبضه!",
+        "instructionText": "استمع جيداً للصوت الناقص واختر الحرف المناسب:",
+        "spokenAudioText": "ـاب .. ما هو الحرف الناقص في كلمة بَاب؟",
+        "soundCue": "sparkle",
+        "targetWord": "بَاب",
+        "missingCharIndex": 0,
+        "hint": "يبدأ هذا الشيء بصوت: بَ.. بَاب",
+        "wordImage": "./assets/aistudio/door_2be29b1d.png",
+        "options": [
+          {
+            "label": "بـ",
+            "image": "./assets/aistudio/baaa_f6661365.png",
+            "isCorrect": true
+          },
+          {
+            "label": "سـ",
+            "image": "./assets/aistudio/seen_cabc471b.png",
+            "isCorrect": false
+          },
+          {
+            "label": "د",
+            "image": "./assets/aistudio/daal_56686676.png",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w1-act3",
+        "num": 3,
+        "type": "sound-choice",
+        "title": "ما الصوت الذي سمعته؟",
+        "storyConnection": "سمع عمر صوتاً سحرياً يرن في الهواء.. أي حرف هو؟",
+        "instructionText": "استمع إلى الصوت الصافي، ثم اختر الحرف المطابق:",
+        "spokenAudioText": "صوت الحرف هو: سـَ .. سَـ..",
+        "soundCue": "sparkle",
+        "hint": "صوت يشبه صفير الرياح الهادئة: سَـ",
+        "options": [
+          {
+            "label": "ش",
+            "image": "./assets/aistudio/sheen_7f828bb3.png",
+            "isCorrect": false
+          },
+          {
+            "label": "س",
+            "image": "./assets/aistudio/seen_cabc471b.png",
+            "isCorrect": true
+          },
+          {
+            "label": "ص",
+            "image": "./assets/aistudio/thadee_b3ac632f.png",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w1-act4",
+        "num": 4,
+        "type": "word-puzzle",
+        "title": "لغز الطائرة المحلقة",
+        "storyConnection": "طائرة الحروف لا تستطيع التحليق بدون حرف الطاء!",
+        "instructionText": "استمع لصوت الطائرة واختر الحرف الذي تبدأ به:",
+        "spokenAudioText": "ـائِرة .. ما هو الحرف الأول في كلمة طَائِرَة؟",
+        "soundCue": "sparkle",
+        "targetWord": "طَائِرَة",
+        "missingCharIndex": 0,
+        "hint": "حرف قوي ومفخم: طَـ.. طائرة",
+        "wordImage": "./assets/aistudio/plane_2f020fe7.png",
+        "options": [
+          {
+            "label": "ط",
+            "image": "./assets/aistudio/toaaa_8175c56f.png",
+            "isCorrect": true
+          },
+          {
+            "label": "ت",
+            "image": "./assets/aistudio/taaa_5e11278e.png",
+            "isCorrect": false
+          },
+          {
+            "label": "ظ",
+            "image": "./assets/aistudio/zouaaa_f4c74e32.png",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w1-act5",
+        "num": 5,
+        "type": "hidden-word",
+        "title": "تحدي الفراشة الذهبية",
+        "storyConnection": "الفراشة المرشدة تطلب منك كشف صوتها لتفتح البوابة الكبرى!",
+        "instructionText": "استمع للكلمة الناقصة واختر الحرف المناسب بدقة:",
+        "spokenAudioText": "ـَرَاشَة .. ما هو الحرف الناقص في كلمة فَرَاشَة؟",
+        "soundCue": "magicGate",
+        "targetWord": "فَرَاشَة",
+        "missingCharIndex": 0,
+        "hint": "حرف الفاء: فـَ.. فراشة",
+        "wordImage": "./assets/aistudio/buterfly_2be20f9c.png",
+        "options": [
+          {
+            "label": "ق",
+            "image": "./assets/aistudio/qaaf_e7aaa6d4.png",
+            "isCorrect": false
+          },
+          {
+            "label": "ف",
+            "image": "./assets/aistudio/faaa_22f1c3f8.png",
+            "isCorrect": true
+          },
+          {
+            "label": "غ",
+            "image": "./assets/aistudio/ghaan_5ede62fa.png",
+            "isCorrect": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "عالم الذاكرة السمعية",
+    "subtitle": "الذاكرة السمعية العاملة والتتابع",
+    "focus": "تذكر تسلسل الأصوات والكلمات وترتيبها الدقيق",
+    "introNarration": "أهلاً بك في مصنع الذاكرة السمعية! التروس تدور والأنابيب ترسل تسلسلات صوتية.. استمع ورتب باحتراف!",
+    "celebrationNarration": "مدهش يا بطل الذاكرة! لقد جمعت الترتيبات الصوتية الصحيحة وأضأت تروس المصنع العجيب!",
+    "bgImage": "./assets/aistudio/photo_scen_3_factory_fb223191.jpg",
+    "introVideo": "./assets/aistudio/scen_4_21728683.mp4",
+    "activities": [
+      {
+        "id": "w2-act1",
+        "num": 1,
+        "type": "sound-memory",
+        "title": "تذكر تسلسل الأصوات",
+        "storyConnection": "أطلقت أنابيب المصنع صوتين متتاليين لفتح صمام الأمان!",
+        "instructionText": "استمع للتسلسل الصوتي: (جرس ثم سيارة)، ثم اختر الترتيب الصحيح:",
+        "spokenAudioText": "استمع جيداً: الأول صوت الجرس، والثاني صوت السيارة!",
+        "hint": "بدأنا بالجرس أولاً، ثم السيارة ثانياً!",
+        "correctSequence": [
+          "bell",
+          "car"
+        ],
+        "options": [
+          {
+            "label": "جرس ثم سيارة 🔔 🚗",
+            "isCorrect": true
+          },
+          {
+            "label": "سيارة ثم جرس 🚗 🔔",
+            "isCorrect": false
+          },
+          {
+            "label": "طائر ثم جرس 🐦 🔔",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w2-act2",
+        "num": 2,
+        "type": "sound-cards-order",
+        "title": "رتب نغمات الحيوانات والمركبات",
+        "storyConnection": "تبعثرت بطاقات الأصوات في المصنع.. ساعد عمر في ترتيبها كما سُمعت!",
+        "instructionText": "استمع للتسلسل: (عصفور ثم حافلة ثم أسد) واختر الترتيب المطابق:",
+        "spokenAudioText": "استمع للتسلسل الثلاثي: عصفور، ثم حافلة، ثم أسد!",
+        "hint": "عصفور أولاً، حافلة في الوسط، وأسد في النهاية!",
+        "correctSequence": [
+          "bird",
+          "bus",
+          "lion"
+        ],
+        "options": [
+          {
+            "label": "عصفور 🐦 ➜ حافلة 🚌 ➜ أسد 🦁",
+            "isCorrect": true
+          },
+          {
+            "label": "أسد 🦁 ➜ عصفور 🐦 ➜ حافلة 🚌",
+            "isCorrect": false
+          },
+          {
+            "label": "حافلة 🚌 ➜ عصفور 🐦 ➜ أسد 🦁",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w2-act3",
+        "num": 3,
+        "type": "build-word",
+        "title": "كوّن كلمة (بَاب) من الحروف المبعثرة",
+        "storyConnection": "حروف كلمة الباب تفرقت.. رتب الحروف من اليمين لليسار!",
+        "instructionText": "استمع لكلمة (بَاب) واختر الترتيب الصحيح للحروف:",
+        "spokenAudioText": "الكلمة هي: بَاب .. تتكون من ب ثم ا ثم ب",
+        "hint": "تبدأ بحرف الباء، ثم الألف، ثم الباء: بـ - ا - ب",
+        "wordImage": "./assets/aistudio/door_2be29b1d.png",
+        "correctSequence": [
+          "ب",
+          "ا",
+          "ب"
+        ],
+        "options": [
+          {
+            "label": "بـ + ا + ب (بَاب)",
+            "isCorrect": true
+          },
+          {
+            "label": "ا + ب + ب (أَبْب)",
+            "isCorrect": false
+          },
+          {
+            "label": "ب + ب + ا (بَبَا)",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w2-act4",
+        "num": 4,
+        "type": "what-first",
+        "title": "ماذا سمعت أولاً؟",
+        "storyConnection": "يحتاج عمر لتذكر الصوت الأول بالضبط لتشغيل الرافعة!",
+        "instructionText": "استمع للتسلسل: (ماء .. ثم قطار).. ما هو الصوت الأول؟",
+        "spokenAudioText": "استمع: ماء، ثم قطار! ما هو الصوت الأول الذي سمعته؟",
+        "hint": "الصوت الأول كان خرير الماء العذب!",
+        "options": [
+          {
+            "label": "صوت الماء 💧",
+            "isCorrect": true
+          },
+          {
+            "label": "صوت القطار 🚂",
+            "isCorrect": false
+          },
+          {
+            "label": "صوت الجرس 🔔",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w2-act5",
+        "num": 5,
+        "type": "memory-treasure",
+        "title": "فتح صندوق كنز الذاكرة",
+        "storyConnection": "القفل الرقمي للصندوق يتطلب تذكر تتابع 3 أصوات مميزة!",
+        "instructionText": "استمع للتتابع: (طائرة ✈️ ➜ جرس 🔔 ➜ طائر 🐦) وافتح الكنز:",
+        "spokenAudioText": "التتابع السري هو: طائرة، ثم جرس، ثم طائر تغرد!",
+        "hint": "طائرة في البداية، وجرس في المنتصف، وطائر في الختام!",
+        "options": [
+          {
+            "label": "طائرة ✈️ ➜ جرس 🔔 ➜ طائر 🐦",
+            "isCorrect": true
+          },
+          {
+            "label": "جرس 🔔 ➜ طائرة ✈️ ➜ طائر 🐦",
+            "isCorrect": false
+          },
+          {
+            "label": "طائر 🐦 ➜ جرس 🔔 ➜ طائرة ✈️",
+            "isCorrect": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "عالم الانتباه السمعي",
+    "subtitle": "الانتباه السمعي الانتقائي والتركيز",
+    "focus": "تصفية المشتتات والتركيز على الكلمات والأصوات المستهدفة",
+    "introNarration": "مرحباً في قرية الألحان! الأصوات الموسيقية كثيرة، ومهمتك هي التقاط الكلمات المطلوبة بدقة وذكاء!",
+    "celebrationNarration": "أنت محقق سمعي بارع! استمعت بدقة فائقة وتجاوزت جميع المشتتات الصوتية بنجاح!",
+    "bgImage": "./assets/aistudio/backgronud_scen_4_3ef5ffea.jpg",
+    "introVideo": "./assets/aistudio/scen_5_47e0d641.mp4",
+    "activities": [
+      {
+        "id": "w3-act1",
+        "num": 1,
+        "type": "target-word",
+        "title": "البحث عن كلمة (نُور)",
+        "storyConnection": "المصباح السحري يضيء فقط عندما تلتقط كلمة (نُور) من النشيد!",
+        "instructionText": "استمع للجملة التالية، وحدد الكلمة المطلوبة (نُور):",
+        "spokenAudioText": "أشرقت الشمس وملأ النُّور أرجاء الحديقة الجميلة!",
+        "targetWord": "نُور",
+        "hint": "استمع لكلمة: نُور.. ملأ النور أرجاء الحديقة",
+        "options": [
+          {
+            "label": "نُور ✨",
+            "isCorrect": true
+          },
+          {
+            "label": "قَمَر 🌙",
+            "isCorrect": false
+          },
+          {
+            "label": "بَحْر 🌊",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w3-act2",
+        "num": 2,
+        "type": "repeated-word",
+        "title": "اكتشف الكلمة التي تكررت",
+        "storyConnection": "ساعة القرية رنت بكلمة مكررة مرتين.. أي كلمة هي؟",
+        "instructionText": "استمع جيداً واكتشف الكلمة التي تكررت أكثر من غيرها:",
+        "spokenAudioText": "ركب عمر الحَافِلَة، وسارت الحَافِلَة بسرعة في الشارع.",
+        "hint": "الكلمة التي تكررت مرتين هي: الحَافِلَة",
+        "options": [
+          {
+            "label": "الحَافِلَة 🚌",
+            "isCorrect": true
+          },
+          {
+            "label": "الشَّارِع 🛣️",
+            "isCorrect": false
+          },
+          {
+            "label": "عُمَر 👦",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w3-act3",
+        "num": 3,
+        "type": "listen-choose",
+        "title": "إلى أين ذهب عمر؟",
+        "storyConnection": "صوت الدليل السري يخبر عمر بالوجهة الصحيحة في الميدان!",
+        "instructionText": "استمع للقصة القصيرة وأجب عن السؤال:",
+        "spokenAudioText": "مشى عمر صباحاً إلى المَدرَسَة وهو يحمل حقيبته الزرقاء. إلى أين ذهب عمر؟",
+        "hint": "ذهب عمر صباحاً إلى المَدرَسَة!",
+        "options": [
+          {
+            "label": "إلى المَدرَسَة 🏫",
+            "isCorrect": true
+          },
+          {
+            "label": "إلى الحَدِيقَة 🌳",
+            "isCorrect": false
+          },
+          {
+            "label": "إلى السُّوق 🛒",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w3-act4",
+        "num": 4,
+        "type": "odd-sound",
+        "title": "أي حرف صوته مختلف؟",
+        "storyConnection": "نغمة شاذة في آلة العزف تحتاج إلى إصلاح فوري!",
+        "instructionText": "استمع للثلاثة حروف، واكتشف الحرف المختلف في الصوت:",
+        "spokenAudioText": "استمع: دَ .. دَ .. رَ .. أي صوت مختلف؟",
+        "hint": "الصوت الأول دَ، والثاني دَ، والثالث رَ مختلف تماماً!",
+        "options": [
+          {
+            "label": "رَ",
+            "image": "./assets/aistudio/raaa_18c13c66.png",
+            "isCorrect": true
+          },
+          {
+            "label": "دَ",
+            "image": "./assets/aistudio/daal_56686676.png",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w3-act5",
+        "num": 5,
+        "type": "listening-detective",
+        "title": "المحقق المستمع: التقاط كلمة (كِتَاب)",
+        "storyConnection": "في وسط ضجيج السوق الساحر، همس أحدهم بكلمة السر لفتح الممر!",
+        "instructionText": "استمع وسط الأصوات واكتشف الكلمة التي قيلت بوضوح:",
+        "spokenAudioText": "فتح التلميذ كِتَابَ العلوم في هدوء. ما هي الكلمة المهمة؟",
+        "hint": "فتح التلميذ كِتَاب العلوم!",
+        "options": [
+          {
+            "label": "كِتَاب 📖",
+            "isCorrect": true
+          },
+          {
+            "label": "قَلَم ✏️",
+            "isCorrect": false
+          },
+          {
+            "label": "دَفْتَر 📓",
+            "isCorrect": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "جسر الأصوات",
+    "subtitle": "التمييز السمعي والمقارنة",
+    "focus": "المقارنة بين الأصوات المتشابهة والمختلفة ومصادر الأصوات البيئية",
+    "introNarration": "أمام عمر جسر الكريستال المتلألئ! كل درجة في الجسر تتطلب تمييزاً سمعياً متقناً لكي تضيء وتعبر بأمان.",
+    "celebrationNarration": "أحسنت يا بطل! لقد أضاءت جميع بلورات الجسر الكريستالي وعبرت إلى ضفة الأمان!",
+    "bgImage": "./assets/aistudio/background_scen_5_ccb69511.jpg",
+    "introVideo": "./assets/aistudio/scen_5_47e0d641.mp4",
+    "activities": [
+      {
+        "id": "w4-act1",
+        "num": 1,
+        "type": "same-different",
+        "title": "هل الصّوتان متشابهان أم مختلفان؟",
+        "storyConnection": "بلورة الجسر الأولى تسأل عن التطابق الصوتي لتضيء!",
+        "instructionText": "استمع إلى الكلمتين: (بَاب) و (بَاب).. هل هما متشابهتان؟",
+        "spokenAudioText": "استمع: بَاب ... بَاب. هل هما متشابهتان أم مختلفتان؟",
+        "hint": "الكلمتان متطابقتان تماماً: بَاب وبَاب!",
+        "options": [
+          {
+            "label": "متشابهتان ✅",
+            "isCorrect": true
+          },
+          {
+            "label": "مختلفتان ❌",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w4-act2",
+        "num": 2,
+        "type": "which-sound-different",
+        "title": "أي حرف نغَمته مختلفة؟",
+        "storyConnection": "البلورة الثانية تكشف الحرف الغريب بين الحروف!",
+        "instructionText": "استمع لثلاثة أصوات: (تَـ ... تَـ ... ثَـ).. أي صوت مختلف؟",
+        "spokenAudioText": "استمع: تَـ ... تَـ ... ثَـ.. أيهما مختلف؟",
+        "hint": "حرف الثاء له لثغة مميزة: ثَـ",
+        "options": [
+          {
+            "label": "ثَـ",
+            "image": "./assets/aistudio/thaaa_3eab7fc5.png",
+            "isCorrect": true
+          },
+          {
+            "label": "تَـ",
+            "image": "./assets/aistudio/taaa_5e11278e.png",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w4-act3",
+        "num": 3,
+        "type": "sound-source",
+        "title": "صوت من هذا الكائن؟",
+        "storyConnection": "صوت هادر يتردد من الكهف القريب.. من صاحبه؟",
+        "instructionText": "استمع لصوت الزئير، واختر الكائن الذي أصدره:",
+        "spokenAudioText": "استمع لهذا الصوت القوي.. زئير ملك الغابة!",
+        "soundCue": "lion",
+        "hint": "إنه الأسد الشجاع صاحب الزئير القوي!",
+        "options": [
+          {
+            "label": "الأسد 🦁",
+            "image": "./assets/aistudio/lion_3f87e048.png",
+            "isCorrect": true
+          },
+          {
+            "label": "العصفور 🐦",
+            "isCorrect": false
+          },
+          {
+            "label": "السيارة 🚗",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w4-act4",
+        "num": 4,
+        "type": "compare-words",
+        "title": "المقارنة بين (قَلْب) و (كَلْب)",
+        "storyConnection": "حرفان متقاربان في المخرج الصوتي: القاف والكاف!",
+        "instructionText": "استمع للكلمتين: (قَلْب) و (كَلْب).. هل هما متشابهتان أم مختلفتان؟",
+        "spokenAudioText": "استمع بدقة: قَلْب ... كَلْب. هل هما نفس الكلمة؟",
+        "hint": "الصوت الأول مفخم (ق)، والصوت الثاني مرقق (ك).. إذن هما مختلفتان!",
+        "options": [
+          {
+            "label": "مختلفتان (ق مقابل ك) ✨",
+            "isCorrect": true
+          },
+          {
+            "label": "متشابهتان تماماً",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w4-act5",
+        "num": 5,
+        "type": "sound-bridge",
+        "title": "العبور النهائي لجسر الكريستال",
+        "storyConnection": "الخطوة الأخيرة نحو القلعة.. تمييز الكلمة المماثلة!",
+        "instructionText": "استمع لكلمة (سَمَاء).. أي خيار يتطابق معها تماماً في النطق؟",
+        "spokenAudioText": "الكلمة هي: سَمَاء .. اختر الكلمة المطابقة تماماً:",
+        "hint": "سَمَاء تبدأ بالسين والماء!",
+        "options": [
+          {
+            "label": "سَمَاء ☁️",
+            "isCorrect": true
+          },
+          {
+            "label": "مَاء 💧",
+            "isCorrect": false
+          },
+          {
+            "label": "هَوَاء 💨",
+            "isCorrect": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "قلعة الاستماع والذاكرة",
+    "subtitle": "الفهم السمعي واتباع التعليمات والتكامل",
+    "focus": "الفهم السمعي العميق واتباع التعليمات المركبة وحل التحدي الختامي",
+    "introNarration": "أهلاً بك في قلعة الاستماع والذاكرة العظمى! هنا التحديات الكبرى التي تتوجك بطلاً حقيقياً للأصوات العربية.",
+    "celebrationNarration": "ألف مبارك يا بطل الأبطال! لقد أتممت جميع التحديات الـ 25 بنجاح باهر وأعدت السلام والتناغم لكل العوالم!",
+    "bgImage": "./assets/aistudio/castel_0845ed18.jpg",
+    "introVideo": "./assets/aistudio/scen_6_f9da1471.mp4",
+    "activities": [
+      {
+        "id": "w5-act1",
+        "num": 1,
+        "type": "listen-do",
+        "title": "تنفيذ التعليمة السحرية الأولى",
+        "storyConnection": "تمثال الحكيم يطلب منك تنفيذ أمر سمعي محدد لفتح قاعة العرش!",
+        "instructionText": "استمع للأمر الصوتي بدقة ونفذه بالضغط على الصورة المطلوبة:",
+        "spokenAudioText": "اختر صورة الحَافِلَة المدرسية الصفراء!",
+        "hint": "المطلوب: صورة الحَافِلَة الصفراء ذات العجلات!",
+        "options": [
+          {
+            "label": "الحَافِلَة الصفراء 🚌",
+            "image": "./assets/aistudio/bus_f5f0799b.png",
+            "isCorrect": true
+          },
+          {
+            "label": "الطائرة ✈️",
+            "image": "./assets/aistudio/plane_2f020fe7.png",
+            "isCorrect": false
+          },
+          {
+            "label": "الأسد 🦁",
+            "image": "./assets/aistudio/lion_3f87e048.png",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w5-act2",
+        "num": 2,
+        "type": "follow-instructions",
+        "title": "تعليمة مركبة من خطوتين",
+        "storyConnection": "البوابة الذهبية تحتاج إلى أداء خطوتين متتاليتين بالترتيب!",
+        "instructionText": "استمع جيداً للتعليمة المركبة:",
+        "spokenAudioText": "اختر أولاً صورة الفَرَاشَة الملونة، ثم اختر باب القلعة!",
+        "hint": "أولاً: الفراشة 🦋، وثانياً: الباب 🚪",
+        "correctSequence": [
+          "butterfly",
+          "door"
+        ],
+        "options": [
+          {
+            "label": "الفَرَاشَة 🦋 أولاً، ثم البَاب 🚪",
+            "isCorrect": true
+          },
+          {
+            "label": "البَاب 🚪 أولاً، ثم الفَرَاشَة 🦋",
+            "isCorrect": false
+          },
+          {
+            "label": "الأسد 🦁 أولاً، ثم الحافلة 🚌",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w5-act3",
+        "num": 3,
+        "type": "sentence-memory",
+        "title": "فهم الجملة المسموعة",
+        "storyConnection": "حارس القاعة همس بجملة معلوماتية.. اختبر فهمك السمعي لها!",
+        "instructionText": "استمع للجملة جيداً ثم أجب عن السؤال:",
+        "spokenAudioText": "ذهب عمر مع صديقه إلى المكتبة لقراءة قصة شيقة. مع من ذهب عمر؟",
+        "hint": "ذهب عمر مع صديقه!",
+        "options": [
+          {
+            "label": "مع صديقه 👦",
+            "isCorrect": true
+          },
+          {
+            "label": "بمفرده",
+            "isCorrect": false
+          },
+          {
+            "label": "مع معلمه 👨‍🏫",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w5-act4",
+        "num": 4,
+        "type": "listen-remember-order",
+        "title": "ترتيب أحداث مغامرة عمر",
+        "storyConnection": "سجل القلعة التاريخي يرتب خطوات وصول عمر السحرية!",
+        "instructionText": "استمع لترتيب الأحداث: (استيقظ عمر ➜ دخل الغابة ➜ وصل القلعة):",
+        "spokenAudioText": "استمع للترتيب الصحيح: استيقظ أولاً، ثم دخل الغابة، ثم وصل القلعة!",
+        "hint": "الترتيب: الاستيقاظ ➜ الغابة ➜ القلعة",
+        "options": [
+          {
+            "label": "الاستيقاظ 🌅 ➜ الغابة 🌳 ➜ القلعة 🏰",
+            "isCorrect": true
+          },
+          {
+            "label": "القلعة 🏰 ➜ الغابة 🌳 ➜ الاستيقاظ 🌅",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "w5-act5",
+        "num": 5,
+        "type": "final-adventure",
+        "title": "تحدي كرة الحكمة السحرية الكبرى",
+        "storyConnection": "التاج السحري والكرة الذهبية يضيئان مع آخر سؤال لاستعادة كل الأصوات والعودة للوطن!",
+        "instructionText": "استمع لصوت الحرف الأخير في كلمة (عُمَر) وتوّج رحلتك بالنجاح:",
+        "spokenAudioText": "ما هو الحرف الأخير في اسم بطلنا الشجاع: عُمَر؟",
+        "soundCue": "fanfare",
+        "targetWord": "عُمَر",
+        "missingCharIndex": 2,
+        "hint": "اسم عمر ينتهي بصوت الراء: رَ.. عُمَر",
+        "options": [
+          {
+            "label": "حرف الرَّاء (ر) 🌟",
+            "image": "./assets/aistudio/raaa_18c13c66.png",
+            "isCorrect": true
+          },
+          {
+            "label": "حرف الدَّال (د)",
+            "image": "./assets/aistudio/daal_56686676.png",
+            "isCorrect": false
+          },
+          {
+            "label": "حرف المِيم (م)",
+            "image": "./assets/aistudio/meeme_1f7d6bd3.png",
+            "isCorrect": false
+          }
+        ]
+      }
+    ]
+  }
+]

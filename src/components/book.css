@@ -1,0 +1,118 @@
+/* ===== رحلة عمر — شكل الكتاب (BookShell) =====
+   مقاس المسرح 1440×810 (نفس مقاس اللعبة الحالي) ويتكبّر/يصغر بالـ scale.
+   الكتاب: إطار 1300×730 (حاشية 22px) → صفحتين 628×686 لكل واحدة. */
+
+.book-viewport { position: relative; width: 100%; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.book-stage-wrap { position: relative; z-index: 1; }
+.book-stage { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: top left; direction: rtl; }
+
+/* خلفية المتصفح = خلفية العالم (تتغير بتمويه ناعم) */
+.world-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.world-backdrop-layer { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.world-backdrop-in { animation: backdropIn 900ms ease forwards; }
+.world-backdrop-veil { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.35) 100%); }
+@keyframes backdropIn { from { opacity: 0 } to { opacity: 1 } }
+
+/* الشريط العلوي */
+.book-topbar { position: absolute; left: 70px; right: 70px; top: 0; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 30; }
+.book-topbar-group { display: flex; align-items: center; gap: 12px; }
+.book-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border: 2px solid #fff; border-radius: 20px; padding: 6px 16px; color: #1E3A5F; font-weight: 800; font-size: 18px; box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+.book-icon-btn { width: 48px; height: 48px; border-radius: 16px; border: 2px solid #fff; background: rgba(255,255,255,.95); color: #1E3A5F; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.18); transition: transform .12s; }
+.book-icon-btn:active { transform: translateY(3px); box-shadow: none; }
+
+/* الإطار الخشبي */
+.book-frame { position: absolute; left: 70px; top: 60px; width: 1300px; height: 730px; padding: 22px; box-sizing: border-box; border-radius: 34px;
+  background: linear-gradient(145deg, #8a5a34 0%, #6b4226 45%, #4f2f1a 100%);
+  box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.25), inset 0 -4px 0 rgba(0,0,0,.3); }
+.book-frame::before { content: ''; position: absolute; inset: 8px; border-radius: 28px; border: 2px solid rgba(255,214,150,.35); pointer-events: none; }
+
+.book-spread { position: relative; width: 1256px; height: 686px; display: flex; direction: ltr; perspective: 2600px; border-radius: 20px; background: #d9c7a3; }
+.book-page { position: relative; width: 628px; height: 686px; box-sizing: border-box; padding: 28px 30px; direction: rtl; overflow: hidden; }
+.book-page-left  { border-radius: 20px 0 0 20px; background: linear-gradient(to left,  rgba(120,90,50,.30) 0, rgba(120,90,50,0) 80px), #fffaf0; box-shadow: -6px 4px 0 -2px #efe4cc, -10px 8px 0 -4px #e3d5b6; }
+.book-page-right { border-radius: 0 20px 20px 0; background: linear-gradient(to right, rgba(120,90,50,.30) 0, rgba(120,90,50,0) 80px), #fffaf0; box-shadow: 6px 4px 0 -2px #efe4cc, 10px 8px 0 -4px #e3d5b6; }
+.book-spine { position: absolute; left: 50%; top: 0; bottom: 0; width: 8px; margin-left: -4px; z-index: 5; pointer-events: none; background: linear-gradient(to right, rgba(0,0,0,.28), rgba(0,0,0,.04), rgba(0,0,0,.28)); }
+
+/* ورقة التقليب (اتجاه عربي: الشمال → اليمين) */
+.book-leaf { position: absolute; left: 0; top: 0; width: 50%; height: 100%; transform-origin: 100% 50%; transform-style: preserve-3d; z-index: 20; pointer-events: none;
+  animation: leafTurn 900ms cubic-bezier(.55,.05,.3,1) forwards, leafFade 900ms linear forwards; }
+.book-leaf-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px 0 0 20px; background: linear-gradient(to left, #e6d6b4, #fffaf0 35%, #fffaf0); box-shadow: 0 0 40px rgba(0,0,0,.28); }
+.book-leaf-back { transform: rotateY(180deg); border-radius: 0 20px 20px 0; background: linear-gradient(to right, #e6d6b4, #fffaf0 35%, #fffaf0); }
+.book-right-cover { position: absolute; right: 0; top: 0; width: 50%; height: 100%; background: #fffaf0; border-radius: 0 20px 20px 0; z-index: 15; pointer-events: none; animation: coverFade 900ms linear forwards; }
+@keyframes leafTurn  { from { transform: rotateY(0deg) } to { transform: rotateY(180deg) } }
+@keyframes leafFade  { 0%, 78% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes coverFade { 0%, 60% { opacity: 1 } 100% { opacity: 0 } }
+
+.book-overlay { position: absolute; inset: 0; z-index: 40; }
+
+/* ===== صفحات الفيديو ===== */
+.book-video-page { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.book-video-frame { position: relative; width: 568px; height: 320px; border-radius: 22px; overflow: hidden; background: #000; border: 6px solid #fff; box-shadow: 0 10px 24px rgba(30,58,95,.3), 0 0 0 2px #e3d5b6; }
+.book-video-frame video, .book-video-frame img { width: 100%; height: 100%; object-fit: cover; }
+.book-video-play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(0,0,0,.4); border: 0; cursor: pointer; color: #1E3A5F; font-weight: 800; }
+.book-video-play span.circle { width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg,#38B6E3,#54CD9E); border: 4px solid #fff; display: flex; align-items: center; justify-content: center; color: #fff; }
+.book-video-play span.txt { background: #fff; padding: 4px 14px; border-radius: 999px; font-size: 15px; }
+.book-progress { width: 568px; height: 10px; border-radius: 999px; background: #eadfc6; overflow: hidden; }
+.book-progress > div { height: 100%; background: linear-gradient(to right, #38B6E3, #54CD9E); transition: width .2s; }
+.book-caption { margin: 0; width: 568px; text-align: center; font-size: 20px; font-weight: 800; color: #4A6B82; line-height: 1.6; }
+
+.book-tag { display: inline-block; background: #E4F7FF; color: #26A8D7; border: 2px solid #B9E9FA; border-radius: 999px; padding: 4px 16px; font-weight: 800; font-size: 16px; }
+.book-title { margin: 8px 0 14px; font-size: 38px; font-weight: 900; color: #1E3A5F; line-height: 1.3; }
+.book-text-card { flex: 1; min-height: 0; overflow: hidden; border-radius: 24px; padding: 22px 24px; background: repeating-linear-gradient(to bottom, #fffdf6 0, #fffdf6 47px, #f0e6cf 48px); border: 3px solid #eadfc6; font-size: 28px; font-weight: 800; color: #1E3A5F; line-height: 48px; text-align: right; }
+.book-word { display: inline-block; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s; margin-left: 8px; }
+.book-word.on { opacity: 1; transform: none; }
+.book-btn3d { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; border-radius: 18px; padding: 12px 20px; font-weight: 900; font-size: 18px; color: #1E3A5F; transition: transform .1s; }
+.book-btn3d:active { transform: translateY(4px); box-shadow: none !important; }
+.book-right-footer { position: absolute; left: 30px; right: 30px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* ===== صفحات النشاط ===== */
+.book-art { position: relative; width: 568px; height: 400px; border-radius: 22px; overflow: hidden; background-size: cover; background-position: center; border: 6px solid #fff; box-shadow: 0 10px 24px rgba(30,58,95,.3), 0 0 0 2px #e3d5b6; }
+.book-art-omar { position: absolute; left: 6px; bottom: 0; height: 280px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0,0,0,.3)); }
+.book-art-tag { position: absolute; right: 12px; top: 12px; background: rgba(255,255,255,.95); border-radius: 14px; padding: 4px 14px; font-weight: 900; color: #1E3A5F; font-size: 16px; }
+.book-left-bottom { position: absolute; left: 30px; right: 30px; bottom: 28px; height: 178px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+.book-word-card { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 22px; border-radius: 24px; background: #fff; border: 4px solid var(--book-primary, #8AC926); box-shadow: 0 8px 0 rgba(0,0,0,.08); }
+.book-word-card .img { width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; }
+.book-word-card .img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.book-word-card .txt { font-size: 56px; font-weight: 900; color: #1E3A5F; }
+.book-speaker { width: 150px; height: 150px; border-radius: 50%; border: 6px solid #fff; background: var(--book-accent, #FFC93C); box-shadow: 0 8px 0 rgba(0,0,0,.15); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.book-speaker.playing { animation: bookPulse 1s infinite; }
+@keyframes bookPulse { 50% { transform: scale(1.07) } }
+.book-chip { min-width: 200px; text-align: center; padding: 18px 20px; border-radius: 22px; background: #fff; border: 4px solid var(--book-primary, #8AC926); font-size: 40px; font-weight: 900; color: #1E3A5F; }
+
+.book-prompt { margin: 8px 0 10px; font-size: 28px; font-weight: 900; color: #1E3A5F; line-height: 1.5; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.book-guide { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 2px solid #eadfc6; border-radius: 20px; padding: 5px 18px; font-weight: 800; font-size: 18px; color: #1E3A5F; margin-bottom: 14px; }
+.book-guide.hint { background: #FFFBEB; border-color: #F59E0B; color: #B45309; }
+.book-grid { display: grid; justify-content: center; align-content: center; }
+.book-card { position: relative; padding: 6px; border-radius: 26px; background: #fff; border: 4px solid var(--book-primary, #8AC926); box-shadow: 0 8px 0 rgba(0,0,0,.10); cursor: pointer; transition: transform .12s, box-shadow .12s; overflow: hidden; }
+.book-card:hover { transform: translateY(-3px); }
+.book-card:active { transform: translateY(4px); box-shadow: none; }
+.book-card.ok { border-color: #22A06B; background: #EAFBF3; }
+.book-card.bad { border-color: #E5484D; background: #FFF0F0; animation: bookShake .4s; }
+@keyframes bookShake { 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
+.book-card-face { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.book-card-img { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.book-card-img img { max-width: 92%; max-height: 92%; object-fit: contain; }
+.book-card-label { font-size: 26px; font-weight: 900; color: #1E3A5F; text-align: center; line-height: 1.2; }
+.book-card-badge { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; }
+.book-card-badge.ok { background: #22A06B; } .book-card-badge.bad { background: #E5484D; }
+.book-pair-btn { width: 100%; height: 150px; border: 0; border-radius: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 34px; font-weight: 900; color: #1E3A5F; }
+.book-dots { display: flex; gap: 8px; align-items: center; }
+.book-dot { width: 34px; height: 12px; border-radius: 999px; }
+
+.book-scrim { position: absolute; inset: 0; background: rgba(20,30,50,.5); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; }
+.book-feedback { width: 460px; padding: 28px; text-align: center; border-radius: 36px; background: #fff; border: 4px solid #fff; box-shadow: 0 24px 50px rgba(0,0,0,.35); animation: bookPop .35s cubic-bezier(.3,1.6,.5,1); }
+.book-feedback h2 { margin: 10px 0 6px; font-size: 34px; font-weight: 900; }
+.book-feedback p { margin: 0 0 18px; font-size: 20px; font-weight: 800; color: #556987; }
+@keyframes bookPop { from { transform: scale(.7); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+
+/* ===== سحب زاوية الصفحة (اللي على الشمال) =====
+   إحداثيات المسرح: الصفحة الشمال x:92..720 ، y:82..768  (→ الحافة السفلى 42px من تحت) */
+.book-peel-zone { position: absolute; left: 92px; top: 648px; width: 140px; height: 120px; z-index: 46; cursor: grab; touch-action: none; }
+.book-peel-zone:active { cursor: grabbing; }
+.book-peel { position: absolute; left: 92px; bottom: 42px; width: 38px; height: 38px; z-index: 45; pointer-events: none; filter: drop-shadow(-4px 6px 8px rgba(0,0,0,.35)); transition: width .25s ease, height .25s ease; }
+.book-peel.dragging { transition: none; }
+.book-peel.hint { animation: peelHint 1.6s ease-in-out infinite; }
+.peel-under { position: absolute; inset: 0; clip-path: polygon(0 0, 0 100%, 100% 100%); background: linear-gradient(to top right, #cdbd98, #eee2c6); }
+.peel-flap  { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); background: linear-gradient(135deg, #fffaf0 35%, #e3d5b6); }
+@keyframes peelHint { 0%, 100% { width: 34px; height: 34px } 50% { width: 56px; height: 56px } }
+.book-peel-label { position: absolute; left: 100px; bottom: 100px; z-index: 45; pointer-events: none; background: rgba(255,255,255,.95); color: #1E3A5F; font-weight: 800; font-size: 15px; padding: 4px 12px; border-radius: 999px; box-shadow: 0 3px 0 rgba(0,0,0,.15); animation: peelLabel 1.6s ease-in-out infinite; }
+@keyframes peelLabel { 50% { transform: translateX(10px) } }

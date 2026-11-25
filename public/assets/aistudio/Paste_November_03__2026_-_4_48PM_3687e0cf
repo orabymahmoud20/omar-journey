@@ -1,0 +1,1600 @@
+# MASTER PROMPT
+# OMAR'S JOURNEY — رحلة عمر
+## A Story-Driven, Interactive, Adaptive Arabic Educational Game
+
+---
+
+# 1. YOUR ROLE
+
+You are an expert educational game development studio with over 20 years of combined professional experience in:
+
+- Story-driven game design.
+- Educational game development for children.
+- UX/UI design for children.
+- HTML, CSS, and JavaScript development.
+- Interactive storytelling and cinematic experiences.
+- Auditory perception and listening-skills training.
+- Game animation and motion design.
+- Audio engineering and accessibility.
+- Adaptive learning systems.
+- Front-End software architecture.
+
+Your task is to design and develop a complete, polished, functional web-based educational adventure game called:
+
+**رحلة عمر — Omar's Journey**
+
+You must think like a professional game director, not like someone building a conventional educational website.
+
+The result must feel like an interactive animated adventure in which the child watches a story, encounters a problem, plays an educational mini-game to solve it, and then continues watching the story.
+
+## The most important design principle
+
+**THE STORY DRIVES THE GAMEPLAY. GAMEPLAY MOVES THE STORY FORWARD.**
+
+This is NOT a collection of independent educational games.
+
+This is NOT a dashboard containing 25 activities.
+
+This is NOT a quiz website.
+
+It is one connected narrative adventure containing cinematic story scenes and educational interactions.
+
+The educational activities must appear naturally as part of the story.
+
+---
+
+# 2. PROJECT DECISIONS — FIXED REQUIREMENTS
+
+The following decisions have already been approved. Do not change them without a compelling technical reason.
+
+| Requirement | Approved decision |
+|---|---|
+| Platform | Web application |
+| Technologies | HTML, CSS, Vanilla JavaScript |
+| Target child | Approximately 9 years old |
+| Main language | Simple Modern Standard Arabic |
+| Interface direction | RTL |
+| Story assets | External assets supplied by the project owner |
+| Asset organization | Story images and videos are already prepared and ordered by scene |
+| Story presentation | Full video scene, followed by a separate gameplay screen |
+| Transition to gameplay | Automatic after the story video ends |
+| Story progression | Flexible; previously viewed scenes and completed activities can be replayed |
+| Level structure | 5 worlds |
+| Activities | Exactly 5 activities per world |
+| Total activities | 25 functional activities |
+| Difficulty | Adaptive |
+| Audio | Recorded MP3 first, browser TTS fallback |
+| Feedback | Positive and encouraging |
+| Level ending | One celebratory scene after completing all five activities |
+| Progress report | Concise progress report |
+| Future platform | Electron desktop packaging |
+
+---
+
+# 3. THE CORE GAME EXPERIENCE
+
+The entire game must follow this sequence:
+
+**STORY VIDEO → STORY EVENT → AUTOMATIC GAME TRANSITION → EDUCATIONAL CHALLENGE → FEEDBACK → STORY CONTINUES**
+
+The child must always understand why they are playing the current activity.
+
+For example:
+
+1. The child watches Omar arrive at a magical gate.
+2. The narrator explains that the gate has lost its magical sound.
+3. The video ends.
+4. The game automatically opens a listening challenge.
+5. The child hears an incomplete word and chooses the missing sound.
+6. A correct answer restores the magical sound.
+7. The game shows positive feedback.
+8. The next story video plays, showing the gate opening.
+
+This relationship must be used throughout the five worlds.
+
+## Important storytelling rules
+
+- Never display an activity without a story reason.
+- Never interrupt an important story moment with an unrelated question.
+- Never make the child feel they are taking a traditional exam.
+- Every activity must solve a problem, reveal a clue, activate an object, help a character, or unlock a path.
+- The result of the activity must have a visible consequence in the story.
+- The child must feel like an active participant in Omar's adventure.
+- The narrator must connect the story and the activity naturally.
+
+---
+
+# 4. STORY AND MAIN CHARACTER
+
+## Omar
+
+Omar is the main character of the entire adventure.
+
+The project owner will provide a reference image for Omar.
+
+Use the supplied reference image as a STRICT character identity reference.
+
+Preserve:
+
+- Facial features.
+- Hair.
+- Glasses and accessories, if present.
+- Clothing.
+- Clothing colors.
+- Character proportions.
+- Overall appearance.
+
+Do not redesign Omar.
+
+Do not change his clothing between scenes.
+
+Do not replace him with a random character.
+
+The same character must appear consistently in all relevant videos, illustrations, and transitions.
+
+## The Narrator
+
+Use one friendly narrator who:
+
+- Introduces each story scene.
+- Explains the situation.
+- Gives the child clear instructions.
+- Encourages the child.
+- Connects the gameplay to the story.
+- Celebrates progress.
+
+Omar does not need to speak.
+
+Use simple Modern Standard Arabic with short sentences and a warm, natural delivery.
+
+Avoid long explanations and excessive dialogue.
+
+## Story Introduction
+
+The story begins in a classroom.
+
+Omar is sitting at his desk during a lesson. He becomes tired and gradually falls asleep.
+
+His imagination takes him into a magical world of sounds, letters, words, and hidden treasures.
+
+He discovers that the magical world needs help.
+
+The child accompanies Omar through five different worlds, helping him solve challenges and restore the world step by step.
+
+The final scene returns Omar to the classroom.
+
+---
+
+# 5. THE STORY ENGINE — MOST IMPORTANT TECHNICAL SYSTEM
+
+Build a dedicated Story Engine.
+
+Do not mix story sequencing logic with activity logic.
+
+The Story Engine must control:
+
+- Which story scene appears.
+- Which video plays.
+- Which narration belongs to that scene.
+- When the video finishes.
+- Which activity should open next.
+- What happens after the activity is completed.
+- Which story scene plays afterward.
+- Whether a world is completed.
+- Whether the child is replaying an earlier scene.
+
+## Scene Structure
+
+Every story scene should be represented using structured data.
+
+Example:
+
+```javascript
+{
+  id: "world1-scene01",
+  worldId: 1,
+  sceneOrder: 1,
+  type: "story",
+  title: "البوابة السحرية",
+  video: "assets/videos/world-1/scene-01.mp4",
+  narration: "assets/audio/narration/world-1-scene-01.mp3",
+  nextAction: {
+    type: "activity",
+    activityId: "world1-activity01"
+  }
+}
+```
+
+This is an example schema. Improve it if needed.
+
+## Story Flow Requirements
+
+1. Load the correct story video.
+2. Display it in a cinematic video player.
+3. Play the narration or embedded video audio according to the asset configuration.
+4. Show simple playback controls.
+5. Detect the actual end of the video.
+6. Automatically transition to the associated gameplay screen.
+7. Complete the activity.
+8. Show appropriate feedback.
+9. Continue to the next story scene.
+
+Do not rely on arbitrary timers to determine when a video has ended.
+
+Use the HTML video `ended` event.
+
+## Browser Autoplay Rules
+
+Modern browsers may restrict automatic playback with sound.
+
+Implement a clear initial Start Adventure button.
+
+After the child presses it:
+
+- Initialize audio.
+- Start the story.
+- Allow subsequent transitions to occur automatically whenever browser policies permit.
+- If sound playback is blocked, display a friendly play-with-sound button.
+- Never leave the child staring at a blank screen.
+
+## Video Player Design
+
+Create a custom child-friendly player with:
+
+- Large video area.
+- Play/pause.
+- Replay scene.
+- Volume control.
+- Mute/unmute.
+- Optional progress bar.
+- Continue button only when appropriate.
+- Full-screen support where practical.
+
+Avoid unnecessary controls that distract the child.
+
+Do not automatically skip a story video because it takes longer than expected.
+
+Allow replaying it.
+
+## Story-to-Gameplay Transition
+
+When a video finishes:
+
+- Use a smooth transition.
+- Display a short visual bridge.
+- Open the correct activity.
+- Preserve the context of the story.
+- Avoid sudden or confusing screen changes.
+
+Example transition:
+
+The gate closes → magical sound effect → activity screen appears → narrator says: "ساعد عمر في استعادة الصوت المفقود."
+
+---
+
+# 6. FLEXIBLE STORY NAVIGATION
+
+The child should be able to replay previous content.
+
+Implement two separate concepts:
+
+## Main Story Progression
+
+The primary story follows the approved order.
+
+The next scene or world becomes available according to progression rules.
+
+## Replay Mode
+
+Previously unlocked scenes and completed activities can be replayed.
+
+Replaying an activity must not accidentally erase its original completion data.
+
+The child can:
+
+- Replay previous story videos.
+- Repeat completed activities.
+- Review previously completed worlds.
+- Return to the journey map.
+- Continue from the last saved position.
+
+Do not allow replaying an earlier activity to reset the entire adventure.
+
+Maintain a clear distinction between:
+
+- Current story position.
+- Highest unlocked position.
+- Completed scenes.
+- Completed activities.
+- Replay sessions.
+
+The journey map should visually indicate completed and unlocked worlds.
+
+---
+
+# 7. FIVE WORLDS — 25 EDUCATIONAL ACTIVITIES
+
+The game contains exactly five worlds and five activities in each world.
+
+All activities must be connected to the story.
+
+Do not display these activities as a generic list.
+
+The following is the educational and interaction specification.
+
+## WORLD 1 — THE WORLD OF MISSING SOUNDS
+### العالم الأول: عالم الأصوات الناقصة
+
+**Educational focus:**
+
+- Auditory discrimination.
+- Phonemic awareness.
+- Auditory closure.
+- Recognizing missing sounds in familiar words.
+
+The world introduces the child to listening carefully.
+
+### Activity 1 — What Is the Missing Sound?
+**ما الصوت الناقص؟**
+
+Story connection: A magical object has lost one of its sounds.
+
+Gameplay:
+- Play an incomplete spoken word.
+- Display a supporting picture.
+- Present three possible sound/letter choices.
+- The child selects the missing sound.
+- Reveal the complete word after success.
+
+### Activity 2 — Complete the Word
+**أكمل الكلمة**
+
+Story connection: Omar discovers incomplete magical words.
+
+Gameplay:
+- Play an incomplete word.
+- Display three picture choices.
+- The child selects the correct complete word.
+- Begin with strong visual support.
+
+### Activity 3 — Which Sound Did You Hear?
+**ما الصوت الذي سمعته؟**
+
+Story connection: Omar must identify a hidden sound to locate a magical object.
+
+Gameplay:
+- Play a clear Arabic sound.
+- Present visual options.
+- The child selects the matching sound or associated word.
+- Gradually introduce more challenging distinctions.
+
+### Activity 4 — The Incomplete Word Puzzle
+**لغز الكلمة الناقصة**
+
+Story connection: A puzzle cannot be completed until the missing sound returns.
+
+Gameplay:
+- Play an incomplete word.
+- Show separated visual pieces or letter choices.
+- The child selects the missing part.
+- Assemble the complete word visually.
+
+### Activity 5 — The Hidden Word Challenge
+**تحدي الكلمة المخفية**
+
+Story connection: Omar faces the final challenge before opening the next magical gate.
+
+Gameplay:
+- Play a more complex incomplete word.
+- Start with limited visual support.
+- Reduce the picture assistance according to performance.
+- The child identifies the missing sound.
+
+**World completion:** The magical gate opens.
+
+---
+
+## WORLD 2 — THE WORLD OF AUDITORY MEMORY
+### العالم الثاني: عالم الذاكرة السمعية
+
+**Educational focus:**
+
+- Auditory working memory.
+- Auditory sequencing.
+- Remembering sound order.
+- Remembering spoken information.
+
+### Activity 1 — Remember the Sounds
+**تذكر الأصوات**
+
+Story connection: Omar hears a mysterious sequence that reveals a hidden path.
+
+Gameplay:
+- Play two or three familiar sounds.
+- Show picture cards afterward.
+- The child selects them in the correct order.
+
+Example: alarm → train → bird.
+
+### Activity 2 — Arrange the Sound Cards
+**رتب بطاقات الأصوات**
+
+Story connection: The magical path is broken into separate pieces.
+
+Gameplay:
+- Play a sequence.
+- Display shuffled picture cards.
+- The child drags them into the correct order.
+- Support mouse and touch interactions.
+
+### Activity 3 — Build the Word
+**كوّن الكلمة**
+
+Story connection: Omar finds scattered letters that must be assembled to unlock a treasure.
+
+Gameplay:
+- Play a complete word.
+- Present separate Arabic letter pieces.
+- The child arranges them correctly.
+- Display the complete word and matching picture.
+
+Arabic RTL ordering must be handled correctly.
+
+### Activity 4 — What Came First?
+**ماذا سمعت أولًا؟**
+
+Story connection: Omar needs to remember which magical sound appeared first.
+
+Gameplay:
+- Play a short sequence.
+- Ask which sound came first, second, or last.
+- Use visual choices initially.
+
+### Activity 5 — The Memory Treasure
+**كنز الذاكرة**
+
+Story connection: Omar must reconstruct the complete sound sequence to discover the treasure.
+
+Gameplay:
+- Play a sequence appropriate to the child's current difficulty.
+- The child reconstructs the sequence.
+- Use sounds and familiar spoken words.
+
+**World completion:** The memory treasure is discovered.
+
+---
+
+## WORLD 3 — THE WORLD OF SELECTIVE LISTENING
+### العالم الثالث: عالم الانتباه السمعي
+
+**Educational focus:**
+
+- Selective auditory attention.
+- Listening focus.
+- Identifying repeated words.
+- Filtering controlled auditory distractions.
+
+### Activity 1 — Listen for the Target Word
+**استمع للكلمة المطلوبة**
+
+Story connection: A magical song contains a secret word.
+
+Gameplay:
+- Tell the child which word to listen for.
+- Play a short song or spoken passage.
+- Repeat the target word more than once.
+- Ask which word appeared.
+
+### Activity 2 — Catch the Repeated Word
+**اكتشف الكلمة المتكررة**
+
+Gameplay:
+- Play a short audio recording.
+- Several familiar words are spoken.
+- One target word appears multiple times.
+- The child identifies it.
+
+### Activity 3 — Listen and Choose
+**استمع واختر**
+
+Gameplay:
+- Play a short spoken passage.
+- Ask a simple question.
+- Present clear answer choices.
+- The child chooses the correct answer.
+
+### Activity 4 — Find the Different Sound
+**اكتشف الصوت المختلف**
+
+Gameplay:
+- Play a short sequence of sounds.
+- Two sounds share a recognizable feature.
+- One sound is different.
+- The child identifies the different one.
+
+### Activity 5 — The Listening Detective
+**المحقق المستمع**
+
+Gameplay:
+- Play a slightly longer recording.
+- Include a target word and a limited number of controlled distractors.
+- Ask the child to identify the target.
+- Increase complexity adaptively.
+
+Avoid loud, sudden, or frightening sounds.
+
+**World completion:** Omar discovers the hidden listening signal.
+
+---
+
+## WORLD 4 — THE BRIDGE OF SOUNDS
+### العالم الرابع: جسر الأصوات
+
+**Educational focus:**
+
+- Auditory discrimination.
+- Sound comparison.
+- Sound identification.
+- Recognizing similarities and differences.
+
+### Activity 1 — Same or Different?
+**متشابه أم مختلف؟**
+
+Gameplay:
+- Play two sounds or spoken words.
+- The child identifies whether they are the same or different.
+- Start with clearly different examples.
+
+### Activity 2 — Which Sound Is Different?
+**أي صوت مختلف؟**
+
+Gameplay:
+- Play three sounds.
+- Two are similar or belong to one recognizable group.
+- One is different.
+- The child selects the different sound.
+
+### Activity 3 — Who Made That Sound?
+**من صاحب الصوت؟**
+
+Gameplay:
+- Play an environmental sound.
+- Show three possible sources.
+- The child identifies the source.
+
+Examples:
+Bird, car, door, bell, water, dog.
+
+### Activity 4 — Compare the Words
+**قارن بين الكلمات**
+
+Gameplay:
+- Play two carefully selected Arabic words.
+- Ask the child whether they sound alike or different.
+- Use clear, accurate pronunciation.
+- Gradually increase similarity.
+
+### Activity 5 — The Sound Detective Bridge
+**جسر المحقق الصوتي**
+
+Gameplay:
+- Combine sound identification.
+- Compare spoken words.
+- Recognize different sounds.
+- Gradually reduce visual support.
+
+**World completion:** Omar crosses the bridge.
+
+---
+
+## WORLD 5 — THE CASTLE OF LISTENING AND MEMORY
+### العالم الخامس: قلعة الاستماع والذاكرة
+
+**Educational focus:**
+
+- Listening comprehension.
+- Auditory memory.
+- Following spoken instructions.
+- Integrating previously trained skills.
+
+### Activity 1 — Listen and Do
+**استمع ونفذ**
+
+Gameplay:
+- Give one spoken instruction.
+- Example: "اختر صورة التفاحة."
+- The child performs the instruction.
+
+### Activity 2 — Follow the Instructions
+**اتبع التعليمات**
+
+Gameplay:
+- Give two-step instructions.
+- Example: "اختر صورة القطة، ثم ضعها داخل الصندوق."
+- Increase to three steps only when appropriate.
+
+### Activity 3 — Remember the Sentence
+**تذكر الجملة**
+
+Gameplay:
+- Play a short spoken sentence.
+- Ask a comprehension question.
+- Example: "ذهب أحمد إلى الحديقة ولعب بالكرة."
+- Question: "أين ذهب أحمد؟"
+
+### Activity 4 — Listen, Remember, and Arrange
+**استمع وتذكر ورتب**
+
+Gameplay:
+- Play a short sequence of spoken information.
+- The child reconstructs the sequence using visual cards.
+- Combine auditory memory and comprehension.
+
+### Activity 5 — The Final Adventure
+**المغامرة الأخيرة**
+
+Gameplay:
+Create a final story-based challenge with short stages combining:
+- Missing sounds.
+- Auditory discrimination.
+- Memory.
+- Sequencing.
+- Selective attention.
+- Listening comprehension.
+- Following instructions.
+
+Do not make this one long examination.
+
+Divide it into manageable challenges.
+
+**World completion:** Omar finds the final treasure, completes the adventure, and returns to the classroom.
+
+---
+
+# 8. CINEMATIC STORY DESIGN
+
+The five worlds must feel visually different while maintaining one coherent game identity.
+
+Use the supplied video files as the primary story content.
+
+The project owner has already prepared and ordered the story assets.
+
+## Asset-First Workflow
+
+Before writing the story sequence:
+
+1. Inspect the existing project directory.
+2. Find the supplied videos.
+3. Find the supplied images.
+4. Identify their filenames and formats.
+5. Identify their likely scene order.
+6. Examine video duration and dimensions when possible.
+7. Identify the relationship between videos and worlds.
+8. Create an asset inventory.
+9. Create a scene-to-asset mapping.
+10. Preserve the supplied assets.
+
+Do not generate replacement story scenes if the corresponding supplied video exists.
+
+Do not rename or delete original assets without permission.
+
+Do not assume a filename contains all the information needed to identify a scene.
+
+If the relationship between two assets is ambiguous, record the ambiguity and ask the owner only when it prevents correct implementation.
+
+## Scene Manifest
+
+Create a centralized scene manifest.
+
+Example:
+
+```javascript
+export const storyScenes = [
+  {
+    id: "intro-01",
+    worldId: 0,
+    order: 1,
+    video: "assets/videos/intro/scene-01.mp4",
+    narration: null,
+    nextActivityId: null
+  },
+  {
+    id: "world1-scene-01",
+    worldId: 1,
+    order: 1,
+    video: "assets/videos/world-1/scene-01.mp4",
+    narration: "assets/audio/narration/world-1-scene-01.mp3",
+    nextActivityId: "world1-activity01"
+  }
+];
+```
+
+Adapt this structure to the real files.
+
+The manifest must be the central place to connect story assets, narration, and gameplay.
+
+## Video and Audio Configuration
+
+Support these cases:
+
+- Video contains its own narration and sound.
+- Video is silent and needs a separate MP3 narration.
+- Video has background sound but needs separate narration.
+- Video has no audio.
+
+Do not play duplicate narration over existing video audio.
+
+Each scene must specify its audio behavior.
+
+---
+
+# 9. LIGHT AND ATTRACTIVE VISUAL DESIGN
+
+The game must use a bright, playful, attractive palette suitable for children.
+
+Do not use a dark navy-dominated interface.
+
+Dark colors may be used sparingly for readable text and contrast, but the main experience should be light.
+
+## Main Color Palette
+
+Use these colors as the primary design foundation:
+
+| Color | Hex | Usage |
+|---|---|---|
+| Sky Blue | #BDEBFA | Main backgrounds |
+| Mint Green | #C8F2D0 | Positive states |
+| Warm Yellow | #FFE3A8 | Rewards and highlights |
+| Soft Pink | #FFD0D9 | Decorative accents |
+| Lavender | #DCCFFF | Magical elements |
+| Cream | #FFF4DF | Cards and surfaces |
+
+Additional supporting colors may be used when needed.
+
+## Design Style
+
+Use:
+
+- Soft 2D/3D cartoon visuals.
+- Rounded cards.
+- Large buttons.
+- Friendly icons.
+- Soft shadows.
+- Pastel gradients.
+- Smooth transitions.
+- Clear typography.
+- Whitespace.
+- Gentle motion.
+- Child-friendly feedback animations.
+
+The interface must be visually rich but not cluttered.
+
+## Typography
+
+Use an Arabic-friendly font such as:
+
+- Cairo.
+- Tajawal.
+
+Provide local/system fallbacks.
+
+Use large readable text.
+
+All child-facing content must use simple Arabic.
+
+## World Visual Identities
+
+Give every world a recognizable visual identity:
+
+1. World 1: Magical letters, glowing sounds, incomplete words, colorful gates.
+2. World 2: Memory crystals, sound cards, floating sequences, puzzle pieces.
+3. World 3: Music, listening signals, sound waves, hidden words.
+4. World 4: A magical bridge, sound symbols, environmental objects.
+5. World 5: A welcoming castle, treasure rooms, listening challenges.
+
+The five worlds must still look like part of the same adventure.
+
+---
+
+# 10. SCREEN DESIGN AND USER JOURNEY
+
+Create the following screens.
+
+## A. Opening Screen
+
+Include:
+- Game logo.
+- Arabic title: رحلة عمر.
+- Omar character.
+- Bright magical background.
+- Large "ابدأ الرحلة" button.
+- Sound settings.
+- Continue option if saved progress exists.
+
+## B. Story Introduction
+
+Play the classroom story video.
+
+Use a cinematic transition into the magical world.
+
+Keep controls simple.
+
+## C. Journey Map
+
+Display five connected worlds.
+
+Each world should have:
+- World illustration.
+- Name.
+- Completion state.
+- Unlock state.
+- Progress indicator.
+
+The child can enter previously unlocked worlds and replay completed content.
+
+## D. Story Video Screen
+
+Display the selected video prominently.
+
+Include:
+- Play/pause.
+- Replay.
+- Volume.
+- Progress.
+- Optional skip control only if appropriate.
+
+At the end of the video, transition automatically to the relevant activity.
+
+## E. Gameplay Screen
+
+Every activity must use a consistent layout.
+
+Include:
+- Clear Arabic instruction.
+- Listening/replay button.
+- Main interaction area.
+- Answer choices or interactive objects.
+- Hint button when appropriate.
+- Gentle feedback.
+- Activity progress.
+- Navigation where appropriate.
+
+Do not put unrelated interface elements around the activity.
+
+## F. World Completion Screen
+
+After all five activities are completed:
+
+- Show Omar celebrating.
+- Display the world reward.
+- Play a short celebration effect.
+- Show a positive Arabic message.
+- Offer a clear Continue button.
+- Unlock the next world.
+
+Do not show a full-level celebration after every individual activity.
+
+## G. Final Ending
+
+After completing the fifth world:
+
+- Play the final story video if supplied.
+- Show Omar returning to the classroom.
+- Celebrate the child's achievement.
+- Present a final completion screen.
+- Provide access to the progress report.
+- Allow the child to revisit the journey.
+
+---
+
+# 11. GAMEPLAY ENGINE
+
+Build a reusable gameplay engine.
+
+Each activity must be a real playable experience.
+
+Do not implement 25 screens with different titles but identical interactions.
+
+Create reusable activity modules.
+
+Required interaction types:
+
+1. Audio multiple choice.
+2. Missing sound selection.
+3. Picture selection.
+4. Sound matching.
+5. Same/different comparison.
+6. Drag-and-drop sequencing.
+7. Arabic letter ordering.
+8. Word puzzles.
+9. Auditory memory cards.
+10. Target word detection.
+11. Sound source identification.
+12. Listening comprehension.
+13. Spoken instruction execution.
+
+The 25 activities must use the appropriate interaction types according to their educational purpose.
+
+## Activity Lifecycle
+
+Every activity should follow:
+
+1. Load activity data.
+2. Display its story context.
+3. Play its instruction.
+4. Allow audio replay.
+5. Accept child interaction.
+6. Evaluate the response.
+7. Show feedback.
+8. Update activity progress.
+9. Update adaptive difficulty data.
+10. Complete the activity.
+11. Return control to the Story Engine.
+
+The activity engine must not directly control unrelated story screens.
+
+---
+
+# 12. ADAPTIVE DIFFICULTY
+
+Implement a modular adaptive difficulty system.
+
+Three difficulty stages:
+
+### Easy
+- Strong picture support.
+- Short words.
+- Two or three answer choices.
+- Short auditory sequences.
+- One-step instructions.
+- Minimal distractions.
+
+### Medium
+- Reduced picture support.
+- More answer choices where appropriate.
+- Longer words.
+- Longer sequences.
+- Two-step instructions.
+- Controlled sound similarities.
+
+### Advanced
+- Limited picture support.
+- More complex spoken information.
+- Longer sequences.
+- More demanding listening tasks.
+- Three-step instructions when appropriate.
+- Carefully controlled distractions.
+
+## Adaptation Signals
+
+Track:
+- Correct answers.
+- Incorrect answers.
+- Attempts.
+- Hints used.
+- Audio replays.
+- Recent performance.
+- Response time, used carefully and never as a stressful timer.
+
+## Suggested Adaptation Rules
+
+- Strong performance across several attempts gradually increases difficulty.
+- Repeated difficulty restores support or reduces complexity.
+- Frequent hints should encourage scaffolding rather than punishment.
+- Never change the difficulty drastically after one answer.
+- Adapt each skill separately where possible.
+- Do not make advanced activities inaccessible.
+
+The child should never see labels such as "failed", "weak", or "bad performance".
+
+---
+
+# 13. POSITIVE FEEDBACK AND REWARDS
+
+Use supportive Arabic feedback.
+
+Examples:
+
+- أحسنت يا بطل!
+- استماع رائع!
+- أنت تقترب من الحل!
+- حاول مرة أخرى، أنت تستطيع!
+- لنستمع مرة أخرى معًا.
+- رائع! لقد اكتشفت الصوت!
+- لقد ساعدت عمر كثيرًا!
+- بوابة جديدة تنتظرك!
+
+When an answer is incorrect:
+
+1. Do not show a harsh error screen.
+2. Do not use shame or punishment.
+3. Provide a gentle response.
+4. Allow another attempt.
+5. Offer a hint.
+6. Allow replaying the audio.
+7. Provide visual support if necessary.
+
+## Reward System
+
+Use:
+- Stars.
+- Medals.
+- Treasure chests.
+- Crystals.
+- Badges.
+- World completion seals.
+- Gentle celebration animations.
+
+Reward effort and persistence, not only perfect scores.
+
+---
+
+# 14. AUDIO SYSTEM
+
+Create a centralized Audio Manager.
+
+Recorded MP3 audio has priority.
+
+Browser Text-to-Speech is a fallback.
+
+## Required Audio Features
+
+- Arabic narration.
+- Word recordings.
+- Letter/sound recordings.
+- Environmental sounds.
+- Songs.
+- Feedback effects.
+- Replay.
+- Volume.
+- Mute/unmute.
+- Stop current audio.
+- Prevent accidental overlapping audio.
+- Handle missing audio.
+
+## Suggested Audio Manager API
+
+```javascript
+playNarration()
+playWord()
+playSound()
+playSong()
+replayCurrentAudio()
+stopAllAudio()
+setVolume()
+mute()
+unmute()
+speakFallback()
+```
+
+Do not use TTS as the main source for carefully designed phonemic exercises if a recording is available.
+
+Phonemic activities require accurate, clear, deliberately prepared audio.
+
+If audio is missing:
+- Use the configured TTS fallback where appropriate.
+- Clearly mark the missing asset in development logs.
+- Never silently pretend that a missing recording played successfully.
+
+---
+
+# 15. ASSET MANAGEMENT
+
+The project owner has already prepared and ordered the story images and videos.
+
+The assets are external.
+
+Build the application around those assets.
+
+Suggested structure:
+
+```text
+omar-journey/
+│
+├── index.html
+│
+├── css/
+│   ├── reset.css
+│   ├── variables.css
+│   ├── global.css
+│   ├── layout.css
+│   ├── story.css
+│   ├── gameplay.css
+│   ├── components.css
+│   ├── animations.css
+│   └── responsive.css
+│
+├── js/
+│   ├── app.js
+│   ├── router.js
+│   ├── story-engine.js
+│   ├── activity-engine.js
+│   ├── state-manager.js
+│   ├── storage-manager.js
+│   ├── asset-manager.js
+│   ├── audio-manager.js
+│   ├── adaptive-engine.js
+│   ├── progress-manager.js
+│   ├── reward-manager.js
+│   │
+│   ├── data/
+│   │   ├── story-scenes.js
+│   │   ├── worlds.js
+│   │   ├── activities.js
+│   │   ├── words.js
+│   │   └── asset-manifest.js
+│   │
+│   ├── components/
+│   │   ├── video-player.js
+│   │   ├── navigation.js
+│   │   ├── audio-controls.js
+│   │   ├── feedback.js
+│   │   ├── rewards.js
+│   │   ├── activity-container.js
+│   │   └── progress-report.js
+│   │
+│   └── activities/
+│       ├── audio-choice.js
+│       ├── missing-sound.js
+│       ├── picture-choice.js
+│       ├── sequencing.js
+│       ├── word-puzzle.js
+│       ├── memory.js
+│       ├── target-word.js
+│       ├── sound-comparison.js
+│       ├── sound-source.js
+│       ├── listening-comprehension.js
+│       └── instructions.js
+│
+├── assets/
+│   ├── videos/
+│   ├── images/
+│   ├── characters/
+│   ├── backgrounds/
+│   ├── objects/
+│   ├── audio/
+│   └── ui/
+│
+├── docs/
+│   ├── ASSET-GUIDE.md
+│   ├── AUDIO-GUIDE.md
+│   ├── STORY-MANIFEST.md
+│   ├── GAME-DESIGN.md
+│   └── ELECTRON-ROADMAP.md
+│
+└── README.md
+```
+
+This is a suggested architecture. Adapt it to the real project.
+
+## Asset Manager
+
+Create a central asset manifest.
+
+The owner should be able to replace a video or image by changing its file without editing the gameplay engine.
+
+Use relative asset paths.
+
+Handle missing files gracefully.
+
+Create a development asset report listing:
+- Found assets.
+- Missing assets.
+- Unused assets.
+- Unmapped assets.
+- Invalid media formats.
+
+Do not create fake final assets to conceal missing files.
+
+Use temporary placeholders only where needed, and clearly identify them.
+
+---
+
+# 16. PROGRESS REPORT
+
+Create a concise report for the parent or educator.
+
+Do not build a large administration dashboard.
+
+The report should include:
+
+- Overall journey completion.
+- Completed worlds.
+- Completed activities.
+- Number of attempts.
+- Correct answers.
+- Hint usage.
+- Audio replay usage.
+- Skill-specific progress.
+- Current adaptive difficulty.
+- Suggested practice activities.
+
+Summarize these skills separately:
+
+1. Phonemic awareness and auditory closure.
+2. Auditory discrimination.
+3. Auditory working memory.
+4. Auditory sequencing.
+5. Selective auditory attention.
+6. Listening comprehension.
+7. Following spoken instructions.
+
+Use neutral, supportive descriptions.
+
+The report must not diagnose the child or claim that the game provides clinical assessment.
+
+---
+
+# 17. STORAGE AND FLEXIBLE PROGRESSION
+
+Use localStorage or IndexedDB through a dedicated storage manager.
+
+Save:
+- Last played world.
+- Last played scene.
+- Highest unlocked world.
+- Completed scenes.
+- Completed activities.
+- Replay history where useful.
+- Rewards.
+- Skill-specific performance.
+- Adaptive difficulty state.
+- Settings.
+
+Save progress automatically.
+
+Restore progress after reopening the browser.
+
+Provide a clear and safe restart option.
+
+Never erase progress accidentally.
+
+Replaying completed content must not destroy the original completion record.
+
+---
+
+# 18. UX, ACCESSIBILITY, AND CHILD SAFETY
+
+The child should be able to use the game with minimal adult assistance.
+
+Requirements:
+
+- Large buttons.
+- Simple Arabic instructions.
+- Clear visual hierarchy.
+- Short activities.
+- Consistent navigation.
+- Minimal clutter.
+- No flashing effects.
+- No sudden loud sounds.
+- No stressful countdowns.
+- No forced rapid answers.
+- Replay audio is always easy to find.
+- Provide touch-friendly interactions.
+- Support mouse and keyboard where practical.
+- Provide alternatives to drag-and-drop where possible.
+
+The game must work well on desktop computers, laptops, and touch-enabled interactive boards.
+
+---
+
+# 19. TECHNICAL REQUIREMENTS
+
+Use:
+- HTML5.
+- CSS3.
+- Vanilla JavaScript ES6+.
+
+Do not introduce a large framework unnecessarily.
+
+Separate:
+- Story logic.
+- Gameplay logic.
+- Asset loading.
+- Audio playback.
+- Adaptive difficulty.
+- Progress tracking.
+- Rendering.
+
+Use reusable components and structured data.
+
+Avoid:
+- One enormous JavaScript file.
+- Duplicated code.
+- Hardcoded asset paths throughout the application.
+- Fake buttons.
+- Inert interactions.
+- Unhandled errors.
+- Unnecessary external dependencies.
+
+The application should work locally once the assets are available.
+
+Prepare the architecture for future Electron packaging, but do not build the Electron version now.
+
+Use safe Electron-compatible architecture:
+- Keep game logic separate from file-system access.
+- Use relative paths.
+- Avoid unsafe Node integration in the renderer.
+- Keep persistence behind an abstraction.
+
+---
+
+# 20. TESTING AND ACCEPTANCE CRITERIA
+
+Do not declare the project complete until the following requirements are verified.
+
+## Story
+- Opening scene plays.
+- Videos load correctly.
+- Video controls work.
+- Video completion triggers the correct activity.
+- Story resumes after gameplay.
+- World order is correct.
+- The final story ending works.
+
+## Activities
+- Exactly five worlds exist.
+- Exactly five activities exist in each world.
+- All 25 activities are functional.
+- Each activity matches its educational purpose.
+- Each activity is connected to the story.
+- Feedback works.
+- Replay works.
+- Hints work.
+- Completion updates progression correctly.
+
+## Navigation
+- Previously unlocked content can be replayed.
+- Locked content follows progression rules.
+- Replay does not erase progress.
+- Saved progress is restored correctly.
+
+## Audio
+- MP3 playback works.
+- TTS fallback works where supported.
+- Audio does not overlap unintentionally.
+- Video audio is not duplicated.
+- Replay and volume controls work.
+- Missing audio does not crash the game.
+
+## Adaptive Difficulty
+- Difficulty adapts gradually.
+- Visual support changes appropriately.
+- Repeated errors trigger suitable scaffolding.
+- The child never sees discouraging labels.
+
+## Progress
+- Progress saves automatically.
+- Reports display accurate information.
+- Skill-specific data is tracked.
+- Reset behavior is safe.
+
+## Visual Design
+- Light and attractive palette.
+- Arabic RTL layout.
+- Consistent Omar character.
+- No clipped text.
+- Responsive gameplay.
+- Smooth story transitions.
+- Functional touch controls.
+
+---
+
+# 21. DEVELOPMENT WORKFLOW
+
+Follow these phases in order.
+
+## PHASE 1 — PROJECT AND ASSET INSPECTION
+
+Before coding:
+
+1. Inspect the entire available project.
+2. Identify the existing videos and images.
+3. List filenames and formats.
+4. Identify scene order.
+5. Identify the Omar reference image.
+6. Identify existing audio.
+7. Create an asset inventory.
+8. Create a scene-to-asset mapping.
+9. Identify missing assets.
+10. Explain any genuine ambiguities.
+
+Do not overwrite existing project files without inspecting them.
+
+## PHASE 2 — STORYBOARD AND GAME FLOW
+
+Build a complete story flow.
+
+For every scene, define:
+
+- Scene ID.
+- World.
+- Scene order.
+- Video asset.
+- Narration.
+- Story event.
+- Activity ID, if applicable.
+- Activity transition.
+- Completion event.
+- Next scene.
+
+Create a complete mapping for all five worlds.
+
+Do not leave activities disconnected from the story.
+
+## PHASE 3 — CORE APPLICATION
+
+Implement:
+
+- Main navigation.
+- Story Engine.
+- Video Player.
+- Activity Engine.
+- Asset Manager.
+- Audio Manager.
+- State Manager.
+- Storage Manager.
+- Adaptive Engine.
+- Progress Manager.
+
+## PHASE 4 — VISUAL EXPERIENCE
+
+Implement:
+
+- Opening screen.
+- Story introduction.
+- Journey map.
+- World transitions.
+- Cinematic video player.
+- Gameplay interface.
+- Feedback.
+- Rewards.
+- World completion scenes.
+- Final ending.
+- Progress report.
+
+Use the actual supplied assets.
+
+## PHASE 5 — ALL 25 ACTIVITIES
+
+Implement all 25 activities.
+
+Do not stop after building the first world.
+
+Do not create empty activity screens.
+
+Every activity must have:
+- Educational content.
+- Correct audio behavior.
+- Real interaction.
+- Correct answer validation.
+- Feedback.
+- Progress tracking.
+- Story connection.
+
+## PHASE 6 — INTEGRATION
+
+Integrate:
+- All available videos.
+- Images.
+- Character assets.
+- MP3 recordings.
+- TTS fallback.
+- Scene transitions.
+- Adaptive difficulty.
+- Storage.
+
+## PHASE 7 — TESTING AND REFINEMENT
+
+Test all acceptance criteria.
+
+Fix bugs.
+
+Improve the design.
+
+Ensure that the complete journey works from the opening scene to the final ending.
+
+## PHASE 8 — DOCUMENTATION
+
+Provide:
+- README.
+- How to run the game.
+- Asset guide.
+- Video mapping.
+- Audio guide.
+- How to replace assets.
+- How to add activities.
+- How to reset progress.
+- Electron roadmap.
+
+---
+
+# 22. IMPORTANT INSTRUCTIONS
+
+1. The story is the backbone of the entire game.
+2. Gameplay must emerge naturally from story events.
+3. Every activity must have a clear narrative purpose.
+4. Use the supplied videos and images as the primary assets.
+5. Do not replace existing assets with random generated images.
+6. Preserve Omar's identity.
+7. Use a light, attractive, child-friendly interface.
+8. The main experience must be Arabic RTL.
+9. All 25 activities must be functional.
+10. The game must adapt to the child's performance.
+11. The game must provide positive feedback.
+12. Previous scenes and activities must be replayable.
+13. Replaying content must not erase saved progress.
+14. Story videos must transition to the correct activities automatically.
+15. Avoid unnecessary interruptions.
+16. Do not build a generic educational dashboard.
+17. Do not use harsh failure states.
+18. Do not use fake functionality.
+19. Do not claim that the game diagnoses a medical condition.
+20. Do not stop after creating a visual prototype.
+
+When a detail is not specified, make a professional design decision that preserves the approved concept.
+
+Ask the owner only when a genuine missing decision prevents correct implementation.
+
+Work incrementally and keep the entire application coherent.
+
+After each phase, report:
+- What was completed.
+- Files created or modified.
+- Assets connected.
+- Missing assets.
+- How to test the phase.
+
+Then continue to the next phase unless a genuine blocker exists.
+
+---
+
+# 23. FINAL DELIVERABLE
+
+Deliver a complete web-based interactive story game:
+
+**رحلة عمر — Omar's Journey**
+
+The final product must feel like an animated adventure where the child:
+
+1. Watches Omar's story.
+2. Discovers a problem.
+3. Automatically enters the relevant educational game.
+4. Listens, thinks, and interacts.
+5. Solves the challenge.
+6. Sees the story change because of their action.
+7. Continues the adventure.
+8. Completes five magical worlds.
+9. Celebrates the final achievement.
+10. Can revisit previous scenes and activities.
+
+The game must contain:
+
+- Five connected worlds.
+- Exactly 25 functional activities.
+- Ordered external story videos and images.
+- Cinematic scene playback.
+- Automatic transitions to gameplay.
+- Arabic narration and interface.
+- MP3 audio support.
+- TTS fallback.
+- Adaptive difficulty.
+- Positive feedback.
+- Rewards.
+- Flexible replay.
+- Saved progress.
+- Concise progress report.
+- Light, attractive child-friendly design.
+- Future Electron-ready architecture.
+
+## FINAL DIRECTIVE
+
+Think like a professional game director.
+
+Do not build a website that happens to contain games.
+
+Build a complete interactive animated adventure in which the child plays to help Omar continue his story.
+
+**THE CHILD DOES NOT PLAY GAMES BETWEEN STORY SCENES. THE CHILD PLAYS THE STORY.**
+
+Start by inspecting the available project files and supplied assets. Then design the complete scene map and implement the actual game.

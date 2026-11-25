@@ -1,0 +1,6 @@
+{
+  "name": "Omar's Journey — رحلة عمر",
+  "description": "لعبة تعليمية قصصية تفاعلية للأطفال تدعم مهارات الوعي الصوتي والذاكرة السمعية والاستماع في 5 عوالم سحرية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
