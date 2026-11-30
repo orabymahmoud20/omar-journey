@@ -14,7 +14,9 @@
     "electron:dev": "concurrently -k \"npm run dev\" \"wait-on http://localhost:3000 && cross-env VITE_DEV_SERVER_URL=http://localhost:3000 electron .\"",
     "electron:start": "vite build && electron .",
     "electron:pack": "vite build && electron-builder --dir",
-    "electron:build": "vite build && electron-builder"
+    "electron:build": "vite build && electron-builder",
+    "play": "vite build && electron .",
+    "installer": "vite build && electron-builder --win"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -54,14 +56,16 @@
     },
     "files": [
       "dist/**/*",
-      "main.js"
+      "main.js",
+      "package.json"
     ],
     "win": {
       "icon": "build/icon.ico",
       "target": [
         "nsis",
         "portable"
-      ]
+      ],
+      "signAndEditExecutable": false
     },
     "nsis": {
       "oneClick": false,
@@ -69,5 +73,7 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     }
-  }
+  },
+  "description": "Omar's Journey - رحلة عمر",
+  "author": "Omar"
 }
