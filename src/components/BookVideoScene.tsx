@@ -9,6 +9,7 @@ import { SceneDef } from '../types/game';
 import { audioManager } from '../services/audioManager';
 import { BookShell, BookTopBar } from './BookShell';
 import { OmarFrames } from './OmarFrames';
+import { AnimalFrames, WORLD_ANIMAL } from './AnimalFrames';
 
 interface BookVideoSceneProps {
   scene: SceneDef;
@@ -220,6 +221,7 @@ export const BookVideoScene: React.FC<BookVideoSceneProps> = ({
       <h2 className="book-title">{scene.title}</h2>
 
       <div className="book-scene-picture" style={{ backgroundImage: `url('${scene.bgFallback}')` }}>
+        <AnimalFrames animal={WORLD_ANIMAL[scene.worldId] || 'bfly'} size={110} />
         <OmarFrames mood={revealed > 0 && revealed < words.length ? 'talk' : revealed >= words.length && words.length > 0 ? 'happy' : 'wave'} height={230} />
         {revealed > 0 && revealed < words.length && (
           <div className="book-sound-wave"><i /><i /><i /><i /></div>

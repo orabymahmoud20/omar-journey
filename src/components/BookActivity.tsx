@@ -13,6 +13,7 @@ import { ASSETS, getOmarPoseImage, getWorldArtwork } from '../services/assetMana
 import { ar } from './GameUI';
 import { BookShell, BookTopBar } from './BookShell';
 import { OmarFrames } from './OmarFrames';
+import { AnimalFrames, WORLD_ANIMAL } from './AnimalFrames';
 // ⚠️ لازم تضيف كلمة export قدام الثلاثة دول في ActivityShell.tsx
 import { renderCardContent, WordWithBlank, TASK_HINTS } from './ActivityShell';
 
@@ -188,6 +189,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
     <div style={{ ...cssVars, height: '100%' }}>
       <div className="book-art" style={{ backgroundImage: `url('${getWorldArtwork(world.id)}')` }}>
         <span className="book-art-tag">{world.arabicName}</span>
+        <AnimalFrames animal={WORLD_ANIMAL[world.id] || 'bfly'} size={120} excited={phase === 'success'} />
         <div className="book-art-omar-wrap">
           <OmarFrames mood={phase === 'success' ? 'happy' : isSpeaking ? 'talk' : 'think'} height={280} />
         </div>

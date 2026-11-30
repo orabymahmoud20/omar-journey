@@ -136,3 +136,14 @@
 @keyframes waveBar { 0%,100% { height: 8px; } 50% { height: 38px; } }
 .book-prompt span { font-size: 0.82em; }
 .book-feedback-omar { display: flex; justify-content: center; margin: 0 auto 4px; }
+.animal-frames { position: absolute; pointer-events: none; animation: animalFloat 2.2s ease-in-out infinite; }
+.animal-frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.28)); }
+.animal-frames.excited { animation: omarJump .5s ease-in-out infinite; }
+.animal-bfly { animation: bflyFly 3.6s ease-in-out infinite; }
+@keyframes animalFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes bflyFly { 0% { transform: translate(0,0) rotate(-6deg); } 25% { transform: translate(-30px,-14px) rotate(4deg); } 50% { transform: translate(-60px,4px) rotate(-4deg); } 75% { transform: translate(-30px,-12px) rotate(6deg); } 100% { transform: translate(0,0) rotate(-6deg); } }
+.book-art .animal-frames { top: 56px; right: 18px; }
+.book-scene-picture .animal-frames { top: 64px; left: 18px; }
+.book-tag { display: none !important; }
+.book-prompt span { font-size: 0.7em !important; }
+.book-prompt svg { width: 44px !important; height: 44px !important; padding: 8px; border-radius: 50%; background: #38B6E3; color: #fff; flex: none; }
