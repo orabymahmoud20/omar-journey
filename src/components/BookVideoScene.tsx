@@ -8,6 +8,7 @@ import { Play, Pause, RotateCcw, Volume2, Sparkles } from 'lucide-react';
 import { SceneDef } from '../types/game';
 import { audioManager } from '../services/audioManager';
 import { BookShell, BookTopBar } from './BookShell';
+import { OmarFrames } from './OmarFrames';
 
 interface BookVideoSceneProps {
   scene: SceneDef;
@@ -210,7 +211,6 @@ export const BookVideoScene: React.FC<BookVideoSceneProps> = ({
         )}
       </div>
       <div className="book-progress"><div style={{ width: `${progress}%` }} /></div>
-      {scene.subtitleAr && <p className="book-caption">{scene.subtitleAr}</p>}
     </div>
   );
 
@@ -219,10 +219,11 @@ export const BookVideoScene: React.FC<BookVideoSceneProps> = ({
       <div><span className="book-tag">مَشْهَدٌ {scene.order}</span></div>
       <h2 className="book-title">{scene.title}</h2>
 
-      <div className="book-text-card" style={{ marginBottom: 86 }}>
-        {words.map((w, i) => (
-          <span key={i} className={`book-word${i < revealed ? ' on' : ''}`}>{w}</span>
-        ))}
+      <div className="book-scene-picture" style={{ backgroundImage: `url('${scene.bgFallback}')` }}>
+        <OmarFrames mood={revealed > 0 && revealed < words.length ? 'talk' : revealed >= words.length && words.length > 0 ? 'happy' : 'idle'} height={230} />
+        {revealed > 0 && revealed < words.length && (
+          <div className="book-sound-wave"><i /><i /><i /><i /></div>
+        )}
       </div>
 
       <div className="book-right-footer">

@@ -12,6 +12,7 @@ import { adaptiveEngine } from '../services/adaptiveEngine';
 import { ASSETS, getOmarPoseImage, getWorldArtwork } from '../services/assetManager';
 import { ar } from './GameUI';
 import { BookShell, BookTopBar } from './BookShell';
+import { OmarFrames } from './OmarFrames';
 // ⚠️ لازم تضيف كلمة export قدام الثلاثة دول في ActivityShell.tsx
 import { renderCardContent, WordWithBlank, TASK_HINTS } from './ActivityShell';
 
@@ -187,11 +188,9 @@ export const BookActivity: React.FC<BookActivityProps> = ({
     <div style={{ ...cssVars, height: '100%' }}>
       <div className="book-art" style={{ backgroundImage: `url('${getWorldArtwork(world.id)}')` }}>
         <span className="book-art-tag">{world.arabicName}</span>
-        <img
-          className="book-art-omar"
-          src={getOmarPoseImage(phase === 'success' ? 'happy' : isSpeaking ? 'talk' : 'listen')}
-          alt="عمر"
-        />
+        <div className="book-art-omar-wrap">
+          <OmarFrames mood={phase === 'success' ? 'happy' : isSpeaking ? 'talk' : 'idle'} height={280} />
+        </div>
       </div>
 
       <div className="book-left-bottom">
@@ -212,7 +211,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
           </button>
         ) : (
           <button className="book-btn3d" style={{ background: theme.accent, boxShadow: '0 6px 0 rgba(0,0,0,.18)', fontSize: 22, padding: '16px 28px' }} onClick={handleReplay}>
-            <Volume2 size={28} /><span>اضغط لتسمع</span>
+            <Volume2 size={40} />
           </button>
         )}
       </div>
@@ -236,9 +235,9 @@ export const BookActivity: React.FC<BookActivityProps> = ({
         <Volume2 size={28} className={isSpeaking ? 'animate-bounce' : ''} />
       </h1>
 
-      <div><span className={`book-guide${showHint ? ' hint' : ''}`}>
-        {showHint ? (<><Lightbulb size={20} color="#F59E0B" /><span>تلميح: {activity.hint}</span></>) : <span>{TASK_HINTS[activity.type] || activity.spokenAudioText}</span>}
-      </span></div>
+      <div>{showHint && <span className="book-guide hint">
+        {showHint ? (<><Lightbulb size={20} color="#F59E0B" /><span>تلميح: {activity.hint}</span></>) : null}
+      </span>}</div>
 
       {isPair ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 8 }}>
@@ -277,7 +276,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
 
       <div className="book-right-footer">
         <button className="book-btn3d" style={{ background: '#E4F7FF', boxShadow: '0 6px 0 #B9E9FA' }} onClick={handleReplay}>
-          <RotateCcw size={22} /><span>اسمع مرة أخرى</span>
+          <Volume2 size={26} />
         </button>
         {!isPair && (
           <button
@@ -286,7 +285,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
             onClick={handleHint}
             disabled={showHint}
           >
-            <Lightbulb size={22} /><span>تلميح</span>
+            <Lightbulb size={26} />
           </button>
         )}
       </div>
@@ -299,20 +298,19 @@ export const BookActivity: React.FC<BookActivityProps> = ({
       <div className="book-scrim">
         <div className="book-feedback">
           {phase === 'success' ? (
-            <img src={ASSETS.icons.trophy} alt="" style={{ width: 120, height: 120, objectFit: 'contain', margin: '0 auto' }} />
+            <div className="book-feedback-omar"><OmarFrames mood="happy" height={190} /></div>
           ) : (
-            <RotateCcw size={64} color="#147F75" style={{ margin: '0 auto' }} />
+            <div className="book-feedback-omar"><OmarFrames mood="idle" height={190} /></div>
           )}
           <h2 style={{ color: phase === 'success' ? '#527B13' : '#147F75' }}>
-            {phase === 'success' ? 'أحسنت يا بطل!' : 'لنحاول مرّة أخرى'}
+            {phase === 'success' ? '⭐ أحسنت! ⭐' : '🔄'}
           </h2>
-          <p>{phase === 'success' ? 'سمعت جيدًا وربحت نجمة.' : 'خذ وقتك، واستمع بهدوء.'}</p>
           <button
             className="book-btn3d"
             style={{ background: phase === 'success' ? theme.primary : '#5AB8FF', color: '#fff', boxShadow: '0 8px 0 rgba(0,0,0,.2)', fontSize: 22, padding: '14px 32px' }}
             onClick={phase === 'success' ? handleSuccessContinue : handleRetryContinue}
           >
-            {phase === 'success' ? 'نكمل الرحلة' : 'أسمع وأحاول'}
+            {phase === 'success' ? <Check size={30} /> : <Volume2 size={30} />}
           </button>
         </div>
       </div>
