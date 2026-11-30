@@ -41,7 +41,7 @@ function OptionFace({ option, w, h }: { option: ActivityOption; w: number; h: nu
     return (
       <div className="book-card-face">
         <div className="book-card-img">
-          <img className="book-letter-img" src={option.image} alt={lbl} />
+          <img key={option.image} className="book-letter-img" src={option.image} alt={lbl} />
         </div>
         {lbl && <span className="book-card-label">{lbl}</span>}
       </div>
@@ -207,7 +207,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
           activity.pair.map((word, i) => <div key={`${word}-${i}`} className="book-chip">{word}</div>)
         ) : hasWord && activity.wordImage ? (
           <div className="book-word-card">
-            <div className="img"><img src={activity.wordImage} alt={activity.targetWord || 'صورة'} /></div>
+            <div className="img"><img key={activity.wordImage} src={activity.wordImage} alt={activity.targetWord || 'صورة'} /></div>
             {activity.targetWord && (
               <div className="txt">
                 <WordWithBlank word={activity.targetWord} index={activity.missingCharIndex} revealed={phase === 'success'} />

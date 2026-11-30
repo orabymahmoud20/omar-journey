@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { preloadActivityImages } from './services/preload';
 import { Volume2, VolumeX } from 'lucide-react';
 import { TitleScreen } from './components/TitleScreen';
 import { JourneyMap } from './components/JourneyMap';
@@ -33,6 +34,7 @@ export default function App() {
   const [showReport, setShowReport] = useState(false);
   const [isGameFinaleCelebration, setIsGameFinaleCelebration] = useState(false);
   const [isMuted, setIsMuted] = useState(audioManager.getMuted());
+  useEffect(() => { preloadActivityImages(); }, []);
 
 
   useEffect(() => {
