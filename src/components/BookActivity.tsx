@@ -250,6 +250,12 @@ export const BookActivity: React.FC<BookActivityProps> = ({
               style={{ background: i === 0 ? theme.primary : theme.accent, boxShadow: `0 10px 0 ${i === 0 ? 'rgba(0,0,0,.2)' : '#C79D2F'}`, outline: selectedId === option.id ? '5px solid #1E3A5F' : 'none' }}
               onClick={() => handleSelect(option)}
             >
+              <img
+                className="book-pair-img"
+                src={option.label.includes('مختلف') ? ASSETS.answers.diff : ASSETS.answers.same}
+                alt=""
+                style={{ height: 130, width: 130, objectFit: 'contain', animationDelay: `${i * 0.4}s` }}
+              />
               <span>{option.label}</span>
             </button>
           ))}

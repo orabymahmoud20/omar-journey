@@ -34,6 +34,7 @@ export default function App() {
   const [isGameFinaleCelebration, setIsGameFinaleCelebration] = useState(false);
   const [isMuted, setIsMuted] = useState(audioManager.getMuted());
 
+
   useEffect(() => {
     const unsub = audioManager.subscribe(() => {
       setIsMuted(audioManager.getMuted());

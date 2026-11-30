@@ -198,3 +198,6 @@
 .book-card.bad { animation: bookShake .4s; }
 .book-card.ok { animation: cardOk .6s ease; }
 @keyframes cardOk { 0%,100% { transform: scale(1); } 40% { transform: scale(1.1) rotate(-2deg); } }
+
+.book-pair-img { animation: pairBob 2s ease-in-out infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+@keyframes pairBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }

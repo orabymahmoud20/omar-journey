@@ -151,6 +151,8 @@ export const ASSETS = {
   },
   answers: {
     car: `${ASSET_BASE}/answers/car.png`,
+    same: `${ASSET_BASE}/answers/same.png`,
+    diff: `${ASSET_BASE}/answers/diff.png`,
     nur: `${ASSET_BASE}/answers/nur.png`,
     moon: `${ASSET_BASE}/answers/moon.png`,
     sea: `${ASSET_BASE}/answers/sea.png`,

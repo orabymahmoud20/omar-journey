@@ -757,7 +757,15 @@ export const ActivityShell: React.FC<ActivityShellProps> = ({
                     className="activity-choice-icon"
                     style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
                   >
-                    {renderEmojiRow(option.visual || (option.isCorrect ? '✅' : '❌'), 56)}
+                    {option.label.includes('مختلف') || option.label.includes('متشابه') ? (
+                      <img
+                        src={option.label.includes('مختلف') ? ASSETS.answers.diff : ASSETS.answers.same}
+                        alt=""
+                        style={{ width: 150, height: 150, objectFit: 'contain', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.2))' }}
+                      />
+                    ) : (
+                      renderEmojiRow(option.visual || (option.isCorrect ? '✅' : '❌'), 56)
+                    )}
                   </span>
                   <span className="activity-choice-label" style={{ fontSize: '32px', fontWeight: 800 }}>{option.label}</span>
                 </button>
