@@ -259,7 +259,7 @@ export default function App() {
       )}
 
       {/* Main Views Container sitting in front of the magic dust sparkles */}
-      <main className="relative z-10 w-full min-h-screen flex flex-col">
+      <main key={currentView} className="relative z-10 w-full min-h-screen flex flex-col page-transition">
         {currentView === 'COVER_FRONT' && (
           <BookCover kind="front" stars={progress.stars} onNext={() => setCurrentView('STORY_VIDEO')} />
         )}
