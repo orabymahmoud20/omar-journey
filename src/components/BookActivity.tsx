@@ -177,10 +177,13 @@ export const BookActivity: React.FC<BookActivityProps> = ({
   const hasWord = !!activity.wordImage;
   const showSpeaker = !hasWord && !isPair && count === 3;
 
-  const cols = count === 2 ? 2 : count === 4 ? 2 : 3;
+  // بطاقات التسلسل: عمودين وارتفاع أكبر عشان الصور تبان كبيرة
+  const isSeq = options.some((o) => !!o.visual && o.visual.includes('➜'));
+  const gridH = isSeq ? 440 : GRID_H;
+  const cols = isSeq ? (count <= 3 ? 1 : 2) : count === 2 ? 2 : count === 4 ? 2 : 3;
   const rows = Math.ceil(count / cols);
   const cardW = Math.floor((GRID_W - GAP * (cols - 1)) / cols);
-  const cardH = Math.min(rows === 1 ? 300 : 999, Math.floor((GRID_H - GAP * (rows - 1)) / rows));
+  const cardH = Math.min(rows === 1 ? 300 : 999, Math.floor((gridH - GAP * (rows - 1)) / rows));
 
   const cssVars = { '--book-primary': theme.primary, '--book-accent': theme.accent } as React.CSSProperties;
 
@@ -261,7 +264,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
           ))}
         </div>
       ) : (
-        <div className="book-grid" style={{ gridTemplateColumns: `repeat(${cols}, ${cardW}px)`, gridAutoRows: `${cardH}px`, gap: GAP, height: GRID_H }}>
+        <div className="book-grid" style={{ gridTemplateColumns: `repeat(${cols}, ${cardW}px)`, gridAutoRows: `${cardH}px`, gap: GAP, height: gridH }}>
           {options.map((option) => {
             const isSelected = selectedId === option.id;
             const showOk = isSelected && option.isCorrect;

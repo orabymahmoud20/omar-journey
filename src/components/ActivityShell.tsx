@@ -198,20 +198,20 @@ export function renderCardContent(
     const items = Array.from(option.visual.replace(/\uFE0F/g, '')).filter(
       (c) => c.trim() && c !== '➜',
     );
-    const gap = 4;
+    const gap = 6;
     const pad = 6;
-    // حجم ثابت لكل الأسئلة (٢ أو ٣ عناصر)، ويصغر فقط لو العناصر أكتر من ٣
+    // كارت عريض: الصور جنب بعض (أكبر). كارت طويل: فوق بعض.
+    const wide = cardWidth >= cardHeight * 1.15;
     const slots = Math.max(3, items.length);
-    const tile = Math.min(
-      cardWidth - pad * 2 - 8,
-      (cardHeight - pad * 2 - gap * (slots - 1)) / slots,
-    );
+    const tile = wide
+      ? Math.min(cardHeight - pad * 2 - 8, (cardWidth - pad * 2 - gap * (slots - 1)) / slots)
+      : Math.min(cardWidth - pad * 2 - 8, (cardHeight - pad * 2 - gap * (slots - 1)) / slots);
 
     return (
       <div
         style={{
           display: 'flex',
-          flexDirection: 'column',
+          flexDirection: wide ? 'row' : 'column',
           alignItems: 'center',
           justifyContent: 'center',
           gap,
@@ -241,7 +241,7 @@ export function renderCardContent(
                 <img
                   src={src}
                   alt=""
-                  style={{ width: '90%', height: '90%', objectFit: 'contain' }}
+                  style={{ width: '94%', height: '94%', objectFit: 'contain' }}
                 />
               ) : (
                 <span style={{ fontSize: tile * 0.55, lineHeight: 1 }}>{c}</span>
@@ -249,14 +249,14 @@ export function renderCardContent(
               <span
                 style={{
                   position: 'absolute',
-                  top: -6,
-                  right: -6,
-                  width: 30,
-                  height: 30,
+                  top: -8,
+                  right: -8,
+                  width: 36,
+                  height: 36,
                   borderRadius: '50%',
                   background: '#1E3A5F',
                   color: '#fff',
-                  fontSize: 18,
+                  fontSize: 22,
                   fontWeight: 800,
                   display: 'flex',
                   alignItems: 'center',
