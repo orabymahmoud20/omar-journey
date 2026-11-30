@@ -76,6 +76,7 @@ class AudioManager {
     if (targetStripped.length >= 8) {
       for (const [key, file] of Object.entries(manifest)) {
         const keyStripped = stripTashkeel(key);
+        if (keyStripped.length < 8) continue; // مفاتيح الحروف القصيرة ما تتطابقش جزئياً مع جمل تانية
         if (keyStripped.includes(targetStripped) || targetStripped.includes(keyStripped)) {
           return file;
         }
