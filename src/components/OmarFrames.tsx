@@ -12,9 +12,9 @@ const SEQUENCES: Record<FrameMood, { frames: string[]; ms: number }> = {
   idle: { frames: [pose('listen'), pose('listen'), pose('stand'), pose('listen')], ms: 700 },
   talk: { frames: [pose('talk'), pose('explain'), pose('talk'), pose('listen')], ms: 260 },
   walk: { frames: [pose('walk'), pose('stand'), pose('walk'), pose('stand')], ms: 320 },
-  wave: { frames: [F('omar_wave_1'), F('omar_wave_2'), F('omar_wave_1'), F('omar_wave_2')], ms: 280 },
-  cheer: { frames: [F('omar_cheer_1'), F('omar_cheer_2'), F('omar_cheer_1'), F('omar_cheer_2')], ms: 300 },
-  happy: { frames: [F('omar_cheer_1'), F('omar_cheer_2'), pose('happy'), F('omar_cheer_2')], ms: 300 },
+  wave: { frames: ['omar_wave_1','omar_wave_1_2m','omar_wave_2','omar_wave_1_2m'].map(F), ms: 170 },
+  cheer: { frames: ['omar_cheer_1','omar_cheer_1_2m','omar_cheer_2','omar_cheer_1_2m'].map(F), ms: 180 },
+  happy: { frames: [F('omar_cheer_1'), F('omar_cheer_1_2m'), F('omar_cheer_2'), pose('happy')], ms: 200 },
   think: { frames: [F('omar_think_1'), F('omar_think_1'), pose('listen'), F('omar_think_1')], ms: 650 },
 };
 
