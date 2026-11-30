@@ -121,8 +121,8 @@
 .omar-frames img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: auto; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0,0,0,.3)); transition: none; }
 .omar-frames.mood-idle { animation: omarBreath 2.4s ease-in-out infinite; transform-origin: bottom center; }
 .omar-frames.mood-talk { animation: omarBob .52s ease-in-out infinite; transform-origin: bottom center; }
-.omar-frames.mood-happy { animation: omarJump .64s ease-in-out infinite; transform-origin: bottom center; }
-.omar-frames.mood-walk { animation: omarBob .64s ease-in-out infinite; transform-origin: bottom center; }
+.omar-frames.mood-happy, .omar-frames.mood-cheer { animation: omarJump .64s ease-in-out infinite; transform-origin: bottom center; }
+.omar-frames.mood-wave, .omar-frames.mood-think, .omar-frames.mood-walk { animation: omarBob .64s ease-in-out infinite; transform-origin: bottom center; }
 @keyframes omarBreath { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.03); } }
 @keyframes omarBob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
 @keyframes omarJump { 0%,100% { transform: translateY(0) scale(1.02, .97); } 45% { transform: translateY(-18px) scale(.98, 1.03); } }

@@ -189,7 +189,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
       <div className="book-art" style={{ backgroundImage: `url('${getWorldArtwork(world.id)}')` }}>
         <span className="book-art-tag">{world.arabicName}</span>
         <div className="book-art-omar-wrap">
-          <OmarFrames mood={phase === 'success' ? 'happy' : isSpeaking ? 'talk' : 'idle'} height={280} />
+          <OmarFrames mood={phase === 'success' ? 'happy' : isSpeaking ? 'talk' : 'think'} height={280} />
         </div>
       </div>
 
