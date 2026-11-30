@@ -201,3 +201,19 @@
 
 .book-pair-img { animation: pairBob 2s ease-in-out infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
 @keyframes pairBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+
+/* ---- حركة الحروف والصور داخل الكروت ---- */
+.book-letter-img { transform-origin: 50% 80%; animation: letterIdle 2.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .35s); transition: transform .18s; }
+.book-card:hover .book-letter-img { animation: letterWiggle .6s ease-in-out infinite; transform: scale(1.12); }
+.book-card:active .book-letter-img { transform: scale(.92); }
+.book-card.ok .book-letter-img { animation: letterJoy .9s cubic-bezier(.3,1.6,.5,1) both; filter: drop-shadow(0 0 14px rgba(34,160,107,.8)); }
+.book-card.bad .book-letter-img { animation: letterNo .5s ease both; filter: grayscale(.4); }
+.book-card.ok .book-card-label { animation: labelPop .6s ease both; color: #167A50; }
+.book-card.ok::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 22px; background: radial-gradient(circle at 50% 45%, rgba(255,235,120,.55), transparent 62%); animation: glowFade 1s ease both; }
+@keyframes letterIdle { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(-2deg); } }
+@keyframes letterWiggle { 0%,100% { transform: scale(1.12) rotate(0); } 25% { transform: scale(1.12) rotate(-7deg); } 75% { transform: scale(1.12) rotate(7deg); } }
+@keyframes letterJoy { 0% { transform: scale(1) rotate(0); } 30% { transform: scale(1.45) rotate(-12deg) translateY(-14px); } 55% { transform: scale(1.2) rotate(10deg) translateY(0); } 75% { transform: scale(1.35) rotate(-4deg) translateY(-6px); } 100% { transform: scale(1.25) rotate(0); } }
+@keyframes letterNo { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-12px) rotate(-6deg); } 40% { transform: translateX(12px) rotate(6deg); } 60% { transform: translateX(-8px); } 80% { transform: translateX(8px); } }
+@keyframes labelPop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1.12); } }
+@keyframes glowFade { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .book-letter-img { animation: none !important; } }

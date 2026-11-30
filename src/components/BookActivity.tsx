@@ -33,14 +33,17 @@ const GRID_W = 568;
 const GRID_H = 350;
 const GAP = 14;
 
+const stripEmoji = (t: string) => t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]+/gu, '').replace(/\s+/g, ' ').trim();
+
 function OptionFace({ option, w, h }: { option: ActivityOption; w: number; h: number }) {
   if (option.image) {
+    const lbl = stripEmoji(option.label || '');
     return (
       <div className="book-card-face">
         <div className="book-card-img">
-          <img src={option.image} alt={option.label} />
+          <img className="book-letter-img" src={option.image} alt={lbl} />
         </div>
-        {option.label && <span className="book-card-label">{option.label}</span>}
+        {lbl && <span className="book-card-label">{lbl}</span>}
       </div>
     );
   }
@@ -64,6 +67,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
   const [hintsUsed, setHintsUsed] = useState(0);
   const [attempts, setAttempts] = useState(0);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [overlayReady, setOverlayReady] = useState(false);
 
   const timers = useRef<number[]>([]);
   const completedRef = useRef(false);
@@ -212,7 +216,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
           </div>
         ) : showSpeaker ? (
           <button className={`book-speaker${isSpeaking ? ' playing' : ''}`} onClick={handleReplay} aria-label="اضغط لتسمع">
-            <img src={ASSETS.icons.bell} alt="" style={{ width: 90, height: 90, objectFit: 'contain' }} />
+            <Volume2 size={72} color="#fff" />
           </button>
         ) : (
           <button className="book-btn3d" style={{ background: theme.accent, boxShadow: '0 6px 0 rgba(0,0,0,.18)', fontSize: 22, padding: '16px 28px' }} onClick={handleReplay}>
@@ -255,7 +259,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
             >
               <img
                 className="book-pair-img"
-                src={option.label.includes('مختلف') ? ASSETS.answers.diff : ASSETS.answers.same}
+                src={option.label.includes('مختلف') ? ASSETS.ui.wrongCross : ASSETS.ui.checkCorrect}
                 alt=""
                 style={{ height: 130, width: 130, objectFit: 'contain', animationDelay: `${i * 0.4}s` }}
               />
@@ -265,7 +269,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
         </div>
       ) : (
         <div className="book-grid" style={{ gridTemplateColumns: `repeat(${cols}, ${cardW}px)`, gridAutoRows: `${cardH}px`, gap: GAP, height: gridH }}>
-          {options.map((option) => {
+          {options.map((option, idx) => {
             const isSelected = selectedId === option.id;
             const showOk = isSelected && option.isCorrect;
             const showBad = isSelected && !option.isCorrect;
@@ -273,7 +277,7 @@ export const BookActivity: React.FC<BookActivityProps> = ({
               <button
                 key={option.id}
                 className={`book-card${showOk ? ' ok' : ''}${showBad ? ' bad' : ''}`}
-                style={{ width: cardW, height: cardH }}
+                style={{ width: cardW, height: cardH, '--i': idx } as React.CSSProperties}
                 onClick={() => handleSelect(option)}
               >
                 <OptionFace option={option} w={cardW} h={cardH} />
@@ -304,8 +308,14 @@ export const BookActivity: React.FC<BookActivityProps> = ({
   );
 
   // ---------- نافذة النجاح / المحاولة ----------
+  useEffect(() => {
+    if (phase === 'idle') { setOverlayReady(false); return; }
+    const t = window.setTimeout(() => setOverlayReady(true), phase === 'success' ? 1000 : 750);
+    return () => window.clearTimeout(t);
+  }, [phase]);
+
   const overlay =
-    phase !== 'idle' ? (
+    phase !== 'idle' && overlayReady ? (
       <div className="book-scrim">
         <div className="book-feedback">
           {phase === 'success' ? (
