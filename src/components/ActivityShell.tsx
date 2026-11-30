@@ -198,8 +198,8 @@ export function renderCardContent(
     const items = Array.from(option.visual.replace(/\uFE0F/g, '')).filter(
       (c) => c.trim() && c !== '➜',
     );
-    const gap = 8;
-    const pad = 10;
+    const gap = 4;
+    const pad = 6;
     // حجم ثابت لكل الأسئلة (٢ أو ٣ عناصر)، ويصغر فقط لو العناصر أكتر من ٣
     const slots = Math.max(3, items.length);
     const tile = Math.min(
