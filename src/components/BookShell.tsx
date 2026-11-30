@@ -7,6 +7,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Home, Star, Volume2, VolumeX } from 'lucide-react';
 import { getWorldArtwork } from '../services/assetManager';
 import { ar } from './GameUI';
+import { BrassCorners } from './BookCover';
 import './book.css';
 
 export const STAGE_W = 1440;
@@ -175,6 +176,7 @@ export const BookShell: React.FC<BookShellProps> = ({ flipKey, left, right, topB
           {topBar && <div className="book-topbar">{topBar}</div>}
 
           <div className="book-frame">
+            <BrassCorners />
             <div className="book-spread">
               <section className="book-page book-page-left">{left}</section>
               <section className="book-page book-page-right">{right}</section>

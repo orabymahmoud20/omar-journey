@@ -147,3 +147,37 @@
 .book-tag { display: none !important; }
 .book-prompt span { font-size: 0.7em !important; }
 .book-prompt svg { width: 44px !important; height: 44px !important; padding: 8px; border-radius: 50%; background: #38B6E3; color: #fff; flex: none; }
+
+/* ===== Leather frame + brass corners ===== */
+.book-frame { background:
+  radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.10), transparent 55%),
+  repeating-radial-gradient(circle at 20% 30%, rgba(0,0,0,.10) 0 1px, transparent 1px 4px),
+  linear-gradient(145deg, #7a3b1d 0%, #5a2a14 50%, #3b1b0c 100%) !important; }
+.book-frame::before { border: 3px dashed rgba(255,214,150,.55) !important; inset: 10px !important; border-radius: 26px !important; }
+.brass-corner { position: absolute; width: 96px; height: 96px; z-index: 6; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); pointer-events: none; }
+.brass-tl { left: -8px; top: -8px; }
+.brass-tr { right: -8px; top: -8px; transform: scaleX(-1); }
+.brass-bl { left: -8px; bottom: -8px; transform: scaleY(-1); }
+.brass-br { right: -8px; bottom: -8px; transform: scale(-1,-1); }
+
+/* ===== Covers ===== */
+.cover-book { position: absolute; left: 280px; top: 30px; width: 880px; height: 750px; cursor: pointer; animation: coverIn .6s cubic-bezier(.3,1.4,.5,1); }
+@keyframes coverIn { from { transform: scale(.85) rotateY(-25deg); opacity: 0 } to { transform: none; opacity: 1 } }
+.cover-leather { position: relative; width: 100%; height: 100%; border-radius: 26px; padding: 40px; box-sizing: border-box;
+  background: radial-gradient(ellipse at 30% 15%, rgba(255,255,255,.14), transparent 55%),
+    repeating-radial-gradient(circle at 25% 35%, rgba(0,0,0,.12) 0 1px, transparent 1px 4px),
+    linear-gradient(150deg, #8a4422 0%, #6a3219 50%, #42200d 100%);
+  box-shadow: 0 34px 60px rgba(0,0,0,.55), inset 0 3px 0 rgba(255,255,255,.2), inset 0 -6px 0 rgba(0,0,0,.35), inset 24px 0 30px -14px rgba(0,0,0,.45); }
+.cover-leather .brass-corner { width: 130px; height: 130px; }
+.cover-leather .brass-tl { left: -10px; top: -10px; } .cover-leather .brass-tr { right: -10px; top: -10px; }
+.cover-leather .brass-bl { left: -10px; bottom: -10px; } .cover-leather .brass-br { right: -10px; bottom: -10px; }
+.cover-stitch { position: absolute; inset: 22px; border: 4px dashed rgba(255,222,160,.6); border-radius: 18px; pointer-events: none; }
+.cover-emboss { position: absolute; inset: 56px; border-radius: 16px; border: 5px solid #e9b94a; background: rgba(40,18,6,.35);
+  box-shadow: inset 0 0 0 3px rgba(255,236,170,.25), inset 0 0 30px rgba(0,0,0,.4); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 16px; direction: rtl; }
+.cover-title { margin: 0; font-size: 96px; font-weight: 900; line-height: 1.2; color: #ffd75e; text-shadow: 0 3px 0 #a8741c, 0 6px 0 #6b4310, 0 10px 14px rgba(0,0,0,.55); }
+.cover-stars { color: #ffd75e; font-size: 30px; letter-spacing: 10px; }
+.cover-art { position: relative; margin-top: 4px; width: 600px; display: flex; justify-content: center; }
+.cover-bfly { right: 30px; top: 20px; } .cover-lion { left: 20px; bottom: 0; animation: none; }
+.cover-starrow { display: flex; gap: 14px; margin-top: 4px; }
+.cover-button { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff;
+  background: linear-gradient(135deg,#38B6E3,#54CD9E); border: 6px solid #ffe08a; box-shadow: 0 8px 0 rgba(0,0,0,.3); animation: bookPulse 1.2s infinite; z-index: 8; }

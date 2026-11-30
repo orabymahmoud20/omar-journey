@@ -8,6 +8,7 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { TitleScreen } from './components/TitleScreen';
 import { JourneyMap } from './components/JourneyMap';
 import { BookVideoScene } from './components/BookVideoScene';   // ← بدل VideoPlayer
+import { BookCover } from './components/BookCover';
 import { BookActivity } from './components/BookActivity';       // ← بدل ActivityShell
 import { WorldBackdrop } from './components/BookShell';         // ← خلفية العالم
 import { CelebrationModal } from './components/CelebrationModal';
@@ -20,7 +21,7 @@ import { audioManager } from './services/audioManager';
 import { adaptiveEngine } from './services/adaptiveEngine';
 import { GameProgress, SceneDef, WorldId } from './types/game';
 
-type AppView = 'TITLE' | 'STORY_VIDEO' | 'ACTIVITY' | 'JOURNEY_MAP';
+type AppView = 'COVER_FRONT' | 'COVER_BACK' | 'TITLE' | 'STORY_VIDEO' | 'ACTIVITY' | 'JOURNEY_MAP';
 
 export default function App() {
   const [progress, setProgress] = useState<GameProgress>(storageManager.getProgress());
@@ -64,7 +65,7 @@ export default function App() {
     // If starting fresh or on first world, begin with the classroom story intro
     if (progress.completedActivities.length === 0) {
       setCurrentScene(STORY_SCENES[0]);
-      setCurrentView('STORY_VIDEO');
+      setCurrentView('COVER_FRONT');
     } else {
       // Continue from current world
       const world = getWorldById(progress.currentWorldId) || WORLDS_DATA[0];
@@ -97,7 +98,7 @@ export default function App() {
 
     // If finale video ended, return to map
     if (currentScene.id === 'scene-finale') {
-      setCurrentView('JOURNEY_MAP');
+      setCurrentView('COVER_BACK');
       return;
     }
 
@@ -214,7 +215,7 @@ export default function App() {
 
   // خلفية المتصفح = صورة العالم الحالي (العالم الأول في الشاشة الرئيسية والخريطة)
   const backdropWorldId =
-    currentView === 'STORY_VIDEO'
+    currentView === 'STORY_VIDEO' || currentView === 'COVER_FRONT' || currentView === 'COVER_BACK'
       ? currentScene.worldId
       : currentView === 'ACTIVITY'
         ? activeWorldId
@@ -259,6 +260,12 @@ export default function App() {
 
       {/* Main Views Container sitting in front of the magic dust sparkles */}
       <main className="relative z-10 w-full min-h-screen flex flex-col">
+        {currentView === 'COVER_FRONT' && (
+          <BookCover kind="front" stars={progress.stars} onNext={() => setCurrentView('STORY_VIDEO')} />
+        )}
+        {currentView === 'COVER_BACK' && (
+          <BookCover kind="back" stars={progress.stars} onNext={() => setCurrentView('JOURNEY_MAP')} />
+        )}
         {/* View 1: Title Screen */}
         {currentView === 'TITLE' && (
           <TitleScreen
